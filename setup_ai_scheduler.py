@@ -6,7 +6,7 @@ PROJECT_DIR = Path(__file__).resolve().parent
 PYTHON_EXE = PROJECT_DIR.parent / "lab_env" / "Scripts" / "python.exe"
 CATEGORIZER_SCRIPT = PROJECT_DIR / "categorize_news.py"
 TASK_NAME = "NewsAICategorizer"
-INTERVAL_MINUTES = "15"
+INTERVAL_MINUTES = "30"
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
     print(f"Классификатор: {CATEGORIZER_SCRIPT}")
     print(f"Папка проекта: {PROJECT_DIR}")
     print("Задача запускается от имени текущего пользователя Windows.")
-    print("Лог классификатора: logs\\categorize_news.log")
+    print("Лог классификатора: categorization.log и logs\\categorize_news.log")
 
 
 if __name__ == "__main__":

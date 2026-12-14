@@ -3,6 +3,8 @@ import msvcrt
 import os
 import sqlite3
 import time
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,16 +18,16 @@ LOCK_PATH = PROJECT_DIR / "categorize_news.lock"
 LOG_DIR = PROJECT_DIR / "logs"
 MIGRATION_PATH = PROJECT_DIR / "migrations" / "001_add_categorization_fields.sql"
 
-BATCH_SIZE = 3
-MAX_ATTEMPTS = 3
-DEFAULT_MODEL = "liquid/lfm-2.5-2.6b:free"
-FALLBACK_MODELS = (
-    "microsoft/phi-3-mini-128k-instruct:free",
-)
+BATCH_SIZE = 50
+MAX_ATTEMPTS = 5
+DEFAULT_MODEL = "openai/gpt-oss-20b"
+FALLBACK_MODELS = ()
 AVAILABLE_MODELS = (DEFAULT_MODEL, *FALLBACK_MODELS)
-RATE_LIMIT_RETRY_DELAY_SECONDS = 10
-MAX_RATE_LIMIT_RETRIES = 1
-DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+RETRY_DELAY_SECONDS = 10
+MAX_API_RETRIES = 5
+MAX_CONCURRENT_REQUESTS = 5
+DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_TIMEOUT_SECONDS = 45
 
 CATEGORIES = (
@@ -56,6 +58,7 @@ def configure_logging():
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(message)s",
         handlers=[
+            logging.FileHandler(PROJECT_DIR / "categorization.log", encoding="utf-8"),
             logging.FileHandler(LOG_DIR / "categorize_news.log", encoding="utf-8"),
             logging.StreamHandler(),
         ],
@@ -114,17 +117,27 @@ def verify_schema(connection):
         )
 
 
-def get_pending_articles(connection):
-    return connection.execute(
+def get_pending_articles(connection, batch_size, force=False):
+    if force:
+        query = """
+            SELECT id, title, category_attempts
+            FROM articles
+            WHERE (category IS NULL OR TRIM(category) = '' OR category = 'Без категории')
+              AND COALESCE(category_attempts, 0) < ?
+            ORDER BY published_date IS NULL ASC, published_date DESC, id DESC
+            LIMIT ?
         """
-        SELECT id, title, category_attempts
-        FROM articles
-        WHERE category_status = 'pending'
-        ORDER BY published_date IS NULL ASC, published_date DESC, id DESC
-        LIMIT ?
-        """,
-        (BATCH_SIZE,),
-    ).fetchall()
+        return connection.execute(query, (MAX_ATTEMPTS, batch_size)).fetchall()
+    else:
+        query = """
+            SELECT id, title, category_attempts
+            FROM articles
+            WHERE category_status = 'pending'
+              AND (category IS NULL OR TRIM(category) = '' OR category = 'Без категории')
+            ORDER BY published_date IS NULL ASC, published_date DESC, id DESC
+            LIMIT ?
+        """
+    return connection.execute(query, (batch_size,)).fetchall()
 
 
 def request_category(title, api_key, model, base_url, timeout_seconds):
@@ -143,8 +156,7 @@ def request_category(title, api_key, model, base_url, timeout_seconds):
     failures = []
 
     for index, current_model in enumerate(models):
-        rate_limit_retries = 0
-        while True:
+        for attempt in range(1, MAX_API_RETRIES + 1):
             try:
                 response = requests.post(
                     f"{base_url.rstrip('/')}/chat/completions",
@@ -152,7 +164,7 @@ def request_category(title, api_key, model, base_url, timeout_seconds):
                     json={
                         "model": current_model,
                         "temperature": 0,
-                        "max_tokens": 300,
+                        "max_tokens": 2048,
                         "messages": [
                             {"role": "system", "content": SYSTEM_PROMPT},
                             {"role": "user", "content": f"Заголовок новости:\n{title}"},
@@ -160,29 +172,16 @@ def request_category(title, api_key, model, base_url, timeout_seconds):
                     },
                     timeout=(10, timeout_seconds),
                 )
-                if response.status_code == 429:
-                    if rate_limit_retries < MAX_RATE_LIMIT_RETRIES:
-                        rate_limit_retries += 1
-                        logger.warning(
-                            "Модель %s вернула 429, повторяю запрос через %s секунд "
-                            "(попытка %s/%s)",
-                            current_model,
-                            RATE_LIMIT_RETRY_DELAY_SECONDS,
-                            rate_limit_retries,
-                            MAX_RATE_LIMIT_RETRIES,
-                        )
-                        time.sleep(RATE_LIMIT_RETRY_DELAY_SECONDS)
-                        continue
-                    raise requests.HTTPError(
-                        f"OpenRouter HTTP 429 after retry: {response.text[:1000]}",
-                        response=response,
-                    )
-
                 if not response.ok:
-                    raise requests.HTTPError(
-                        f"OpenRouter HTTP {response.status_code}: {response.text[:1000]}",
-                        response=response,
+                    error = requests.HTTPError(
+                        f"Groq HTTP {response.status_code}: {response.text[:1000]}", response=response
                     )
+                    if response.status_code in RETRYABLE_STATUS_CODES and attempt < MAX_API_RETRIES:
+                        delay = RETRY_DELAY_SECONDS * (2 ** (attempt - 1))
+                        logger.warning("Модель %s вернула HTTP %s; повтор через %s сек. (попытка %s/%s)", current_model, response.status_code, delay, attempt, MAX_API_RETRIES)
+                        time.sleep(delay)
+                        continue
+                    raise error
 
                 payload = response.json()
                 content = payload["choices"][0]["message"]["content"]
@@ -200,25 +199,26 @@ def request_category(title, api_key, model, base_url, timeout_seconds):
                     raise ValueError(f"Invalid category returned by model: {category[:200]!r}")
 
                 return category, current_model
-            except (
-                requests.RequestException,
-                ValueError,
-                KeyError,
-                IndexError,
-                TypeError,
-            ) as error:
+            except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as error:
                 failures.append(f"{current_model}: {type(error).__name__}: {error}")
-                if index + 1 < len(models):
-                    logger.warning(
-                        "Модель %s не справилась, пробую %s. Причина: %s",
-                        current_model,
-                        models[index + 1],
-                        error,
-                    )
+                response_status = getattr(error.response, "status_code", None) if isinstance(error, requests.RequestException) else None
+                if response_status == 402:
+                    raise RuntimeError(
+                        "Groq HTTP 402: у аккаунта нет доступных кредитов. "
+                        "Проверьте баланс или ограничения ключа Groq."
+                    ) from error
+                can_retry = response_status is None or response_status in RETRYABLE_STATUS_CODES
+                if isinstance(error, requests.RequestException) and can_retry and attempt < MAX_API_RETRIES:
+                    delay = RETRY_DELAY_SECONDS * (2 ** (attempt - 1))
+                    logger.warning("Ошибка запроса к %s; повтор через %s сек. (попытка %s/%s): %s", current_model, delay, attempt, MAX_API_RETRIES, error)
+                    time.sleep(delay)
+                    continue
                 break
+        if index + 1 < len(models):
+            logger.warning("Модель %s не справилась, пробую %s", current_model, models[index + 1])
 
     raise RuntimeError(
-        "Все модели OpenRouter завершились ошибкой: " + " | ".join(failures)
+        "Все модели Groq завершились ошибкой: " + " | ".join(failures)
     )
 
 
@@ -229,7 +229,7 @@ def save_category(connection, article_id, category, model):
             UPDATE articles
             SET category = ?, category_status = 'success', category_error = NULL,
                 categorized_at = ?
-            WHERE id = ? AND category_status = 'pending'
+            WHERE id = ? AND (category IS NULL OR TRIM(category) = '' OR category = 'Без категории')
             """,
             (category, utc_now(), article_id),
         )
@@ -246,7 +246,7 @@ def save_error(connection, article_id, error_text):
             """
             SELECT category_attempts
             FROM articles
-            WHERE id = ? AND category_status = 'pending'
+            WHERE id = ? AND (category IS NULL OR TRIM(category) = '' OR category = 'Без категории')
             """,
             (article_id,),
         ).fetchone()
@@ -254,49 +254,71 @@ def save_error(connection, article_id, error_text):
             return None, None
 
         attempts = int(row[0] or 0) + 1
-        status = "failed" if attempts > MAX_ATTEMPTS else "pending"
+        status = "failed" if attempts >= MAX_ATTEMPTS else "pending"
         connection.execute(
             """
             UPDATE articles
             SET category_attempts = ?, category_error = ?, category_status = ?
-            WHERE id = ? AND category_status = 'pending'
+            WHERE id = ? AND (category IS NULL OR TRIM(category) = '' OR category = 'Без категории')
             """,
             (attempts, error_text[:2000], status, article_id),
         )
     return attempts, status
 
 
-def process_batch(connection, api_key, model, base_url, timeout_seconds):
-    articles = get_pending_articles(connection)
+def process_batch(connection, api_key, model, base_url, timeout_seconds, batch_size, force=False):
+    articles = get_pending_articles(connection, batch_size, force=force)
     if not articles:
-        logger.info("No pending articles")
-        return
+        logger.info("Нет новостей без категории")
+        return 0, 0
 
-    logger.info("Processing %s pending article(s)", len(articles))
-    for article_id, title, previous_attempts in articles:
-        try:
-            category, used_model = request_category(
-                title or "", api_key, model, base_url, timeout_seconds
-            )
-            save_category(connection, article_id, category, used_model)
-        except Exception as error:
-            attempts, status = save_error(
-                connection, article_id, f"{type(error).__name__}: {error}"
-            )
-            if attempts is None:
-                logger.warning("Article %s is no longer pending", article_id)
-                continue
-            logger.exception(
-                "Categorization failed for article %s (attempt %s, status %s; "
-                "previous attempts %s)",
+    logger.info("Обрабатываю батч из %s новостей (до %s запросов одновременно)", len(articles), MAX_CONCURRENT_REQUESTS)
+    succeeded = 0
+    failed = 0
+    with ThreadPoolExecutor(max_workers=min(MAX_CONCURRENT_REQUESTS, len(articles))) as executor:
+        futures = {
+            executor.submit(request_category, title or "", api_key, model, base_url, timeout_seconds): (
                 article_id,
-                attempts,
-                status,
                 previous_attempts,
             )
+            for article_id, title, previous_attempts in articles
+        }
+        for future in as_completed(futures):
+            article_id, previous_attempts = futures[future]
+            try:
+                category, used_model = future.result()
+                if save_category(connection, article_id, category, used_model):
+                    succeeded += 1
+            except Exception as error:
+                attempts, status = save_error(
+                    connection, article_id, f"{type(error).__name__}: {error}"
+                )
+                if attempts is None:
+                    logger.warning("Article %s is no longer pending", article_id)
+                    continue
+                logger.exception(
+                    "Categorization failed for article %s (attempt %s, status %s; previous attempts %s)",
+                    article_id,
+                    attempts,
+                    status,
+                    previous_attempts,
+                )
+                failed += 1
+    logger.info("Батч завершён: успешно %s, ошибок %s", succeeded, failed)
+    return succeeded, failed
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Категоризация новостей через Groq")
+    parser.add_argument("--force", action="store_true", help="обработать все новости без категории, включая ранее failed")
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help=f"размер батча (по умолчанию {BATCH_SIZE})")
+    return parser.parse_args()
 
 
 def main():
+    args = parse_args()
+    if args.batch_size <= 0:
+        raise ValueError("--batch-size должен быть положительным")
     configure_logging()
     load_dotenv(dotenv_path=PROJECT_DIR / ".env")
 
@@ -307,12 +329,12 @@ def main():
 
     connection = None
     try:
-        api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+        api_key = os.getenv("GROQ_API_KEY", "").strip()
         if not api_key:
-            logger.error("OPENROUTER_API_KEY is missing in %s", PROJECT_DIR / ".env")
+            logger.error("GROQ_API_KEY is missing in %s", PROJECT_DIR / ".env")
             return 1
 
-        configured_model = os.getenv("OPENROUTER_MODEL", "").strip()
+        configured_model = os.getenv("GROQ_MODEL", "").strip()
         if configured_model in AVAILABLE_MODELS:
             model = configured_model
         else:
@@ -323,17 +345,33 @@ def main():
                     DEFAULT_MODEL,
                 )
             model = DEFAULT_MODEL
-        base_url = os.getenv("OPENROUTER_BASE_URL", DEFAULT_BASE_URL).strip()
+        base_url = os.getenv("GROQ_BASE_URL", DEFAULT_BASE_URL).strip()
         timeout_seconds = int(
-            os.getenv("OPENROUTER_TIMEOUT_SECONDS", str(DEFAULT_TIMEOUT_SECONDS))
+            os.getenv("GROQ_TIMEOUT_SECONDS", str(DEFAULT_TIMEOUT_SECONDS))
         )
         if timeout_seconds <= 0:
-            raise ValueError("OPENROUTER_TIMEOUT_SECONDS must be positive")
+            raise ValueError("GROQ_TIMEOUT_SECONDS must be positive")
 
         connection = sqlite3.connect(DATABASE_PATH, timeout=30)
         connection.execute("PRAGMA busy_timeout = 30000")
         verify_schema(connection)
-        process_batch(connection, api_key, model, base_url, timeout_seconds)
+        total_succeeded = 0
+        total_failed = 0
+        while True:
+            succeeded, failed = process_batch(
+                connection,
+                api_key,
+                model,
+                base_url,
+                timeout_seconds,
+                args.batch_size,
+                force=args.force,
+            )
+            total_succeeded += succeeded
+            total_failed += failed
+            if succeeded + failed == 0 or not args.force:
+                break
+        logger.info("Итог запуска: успешно обновлено %s, ошибок %s", total_succeeded, total_failed)
         return 0
     except Exception:
         logger.exception("Categorizer run failed")

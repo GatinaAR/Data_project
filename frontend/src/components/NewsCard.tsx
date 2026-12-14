@@ -26,7 +26,11 @@ const DATE_FORMATTER = new Intl.DateTimeFormat("ru-RU", {
 });
 
 export function NewsCard({ article }: NewsCardProps) {
-  const publishedAt = DATE_FORMATTER.format(new Date(article.publishedAt));
+  const parsedDate = article.publishedAt ? new Date(article.publishedAt) : null;
+  const hasValidDate = parsedDate !== null && !Number.isNaN(parsedDate.getTime());
+  const publishedAt = hasValidDate
+    ? DATE_FORMATTER.format(parsedDate)
+    : "Дата не указана";
 
   return (
     <article className="group border-b border-slate-200 py-5 first:pt-1 last:border-b-0">
@@ -35,19 +39,30 @@ export function NewsCard({ article }: NewsCardProps) {
         <span className="size-1 rounded-full bg-slate-300" aria-hidden="true" />
         <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
           <Clock3 aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
-          <time dateTime={article.publishedAt}>{publishedAt}</time>
+          <time dateTime={article.publishedAt ?? undefined}>{publishedAt}</time>
         </span>
-        <span
-          className={`ml-auto inline-flex items-center rounded px-2 py-1 text-[11px] font-medium ring-1 ring-inset ${CATEGORY_STYLES[article.category]}`}
-        >
-          {article.category}
-        </span>
+        <div className="ml-auto flex items-center gap-1.5">
+          <span
+            className={`inline-flex items-center rounded px-2 py-1 text-[11px] font-medium ring-1 ring-inset ${CATEGORY_STYLES[article.category]}`}
+          >
+            {article.category}
+          </span>
+          {article.subcategory && (
+            <span className="inline-flex items-center rounded bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-inset ring-slate-600/10">
+              {article.subcategory}
+            </span>
+          )}
+        </div>
       </div>
 
       <h3 className="mt-3 max-w-4xl text-[17px] font-semibold leading-6 text-slate-950 decoration-emerald-800 decoration-2 underline-offset-4 group-hover:underline">
         {article.title}
       </h3>
-      <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">{article.summary}</p>
+      {article.summary && (
+        <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">
+          {article.summary}
+        </p>
+      )}
 
       <div className="mt-3">
         <a

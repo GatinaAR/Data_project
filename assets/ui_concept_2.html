@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MEDIA PULSE — Financial &amp; Editorial Intelligence Terminal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#747686",
+            "tertiary-container": "#a73400",
+            "secondary-fixed": "#dce2f7",
+            "inverse-on-surface": "#ebf1ff",
+            "tertiary-fixed": "#ffdbcf",
+            "secondary-container": "#d9dff5",
+            "background": "#f9f9ff",
+            "on-primary-container": "#cad3ff",
+            "on-surface-variant": "#434655",
+            "error": "#ba1a1a",
+            "inverse-primary": "#b7c4ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#b7c4ff",
+            "secondary-fixed-dim": "#c0c6db",
+            "secondary": "#575e70",
+            "surface-tint": "#2151da",
+            "on-primary-fixed-variant": "#0039b5",
+            "inverse-surface": "#2a313d",
+            "surface-container-highest": "#dce2f3",
+            "surface-dim": "#d3daea",
+            "on-secondary-fixed": "#141b2b",
+            "outline-variant": "#c4c5d7",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#390c00",
+            "on-secondary-container": "#5c6274",
+            "primary-fixed": "#dce1ff",
+            "surface-variant": "#dce2f3",
+            "primary": "#0037b0",
+            "surface-bright": "#f9f9ff",
+            "on-error": "#ffffff",
+            "surface": "#ffffff",
+            "surface-container-high": "#e2e8f8",
+            "primary-container": "#1d4ed8",
+            "on-tertiary-container": "#ffc9b7",
+            "on-tertiary-fixed-variant": "#832700",
+            "surface-container-low": "#f0f3ff",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#404758",
+            "surface-container": "#e7eefe",
+            "surface-container-lowest": "#ffffff",
+            "on-background": "#151c27",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-primary-fixed": "#001551",
+            "on-error-container": "#93000a",
+            "on-surface": "#151c27",
+            "tertiary": "#7f2500"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "0.75rem",
+            "space-sm": "0.375rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-xl": "1rem",
+            "space-md": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "column-header": ["Inter"],
+            "label-xs": ["Inter"],
+            "headline-md": ["Inter"],
+            "data-mono": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["0.8125rem", { "lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["1.25rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "column-header": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-xs": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-md": ["1rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "data-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #151c27;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-feature-settings: 'tnum' on, 'cv02' on, 'cv03' on, 'cv04' on;
+    }
+    input:focus, select:focus, button:focus {
+      outline: none;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #ffffff;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #e5e7eb;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #c4c5d7;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased flex flex-col h-screen select-none overflow-hidden">
+<!-- TOP APP BAR / TERMINAL HEADER -->
+<header class="w-full h-10 px-margin flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest z-30 shrink-0">
+<div class="flex items-center gap-space-xl">
+<!-- Brand Anchor -->
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-md text-headline-md tracking-tight font-semibold text-on-surface uppercase">MEDIA PULSE</span>
+<span class="font-label-xs text-label-xs border border-primary-container text-primary-container px-1 py-0.5 ml-2 tracking-wider">LIVE</span>
+</div>
+<!-- Minimal Search Input -->
+<div class="relative flex items-center">
+<input class="w-80 h-7 pl-space-sm pr-space-sm bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-data-mono text-data-mono rounded-none focus:border-primary-container transition-none" placeholder="Search articles, topics, tickers..." type="text"/>
+</div>
+<!-- Dropdown Quick Selectors -->
+<div class="hidden lg:flex items-center gap-space-sm font-column-header text-column-header uppercase tracking-wider text-on-surface-variant">
+<div class="flex items-center gap-1 cursor-pointer border border-outline-variant hover:border-on-surface px-space-sm py-1 bg-surface-container-lowest text-on-surface">
+<span>Period: 24h</span>
+<span class="text-[9px] font-normal leading-none">▼</span>
+</div>
+<div class="flex items-center gap-1 cursor-pointer border border-outline-variant hover:border-on-surface px-space-sm py-1 bg-surface-container-lowest text-on-surface">
+<span>Source: All (142)</span>
+<span class="text-[9px] font-normal leading-none">▼</span>
+</div>
+<div class="flex items-center gap-1 cursor-pointer border border-outline-variant hover:border-on-surface px-space-sm py-1 bg-surface-container-lowest text-on-surface">
+<span>Category: Feeds</span>
+<span class="text-[9px] font-normal leading-none">▼</span>
+</div>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1 border border-outline-variant bg-surface-container-lowest hover:border-on-surface text-on-surface font-column-header text-column-header uppercase tracking-wider transition-none">
+        Export TSV
+      </button>
+<button class="px-space-md py-1 bg-on-surface text-surface-container-lowest hover:bg-primary-container font-column-header text-column-header uppercase tracking-wider transition-none">
+        Sync Stream
+      </button>
+</div>
+</header>
+<!-- BODY CONTENT AREA: SIDEBAR + MAIN GRID VIEWPORT -->
+<div class="flex-1 flex overflow-hidden">
+<!-- LEFT SIDEBAR: STRICTLY TEXT ONLY, NO ICONS -->
+<aside class="w-48 border-r border-outline-variant flex flex-col justify-between p-space-sm bg-surface-container-lowest shrink-0 z-20">
+<!-- Primary Navigation Links -->
+<div class="flex flex-col gap-0.5 mt-1">
+<div class="px-space-sm py-1 font-label-xs text-label-xs text-outline tracking-wider uppercase mb-1">
+          NAVIGATION
+        </div>
+<a class="block border-l-2 border-primary-container text-primary-container bg-surface-container-low px-space-sm py-1.5 font-label-xs text-label-xs uppercase tracking-wider transition-none" href="#overview">
+          Overview
+        </a>
+<a class="block text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-space-sm py-1.5 font-label-xs text-label-xs uppercase tracking-wider transition-none" href="#live-wire">
+          Live Wire
+        </a>
+<a class="block text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-space-sm py-1.5 font-label-xs text-label-xs uppercase tracking-wider transition-none" href="#market-desk">
+          Market Desk
+        </a>
+<a class="block text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-space-sm py-1.5 font-label-xs text-label-xs uppercase tracking-wider transition-none" href="#geopolitics">
+          Geopolitics
+        </a>
+<a class="block text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-space-sm py-1.5 font-label-xs text-label-xs uppercase tracking-wider transition-none" href="#archive">
+          Archive
+        </a>
+<a class="block text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low px-space-sm py-1.5 font-label-xs text-label-xs uppercase tracking-wider transition-none" href="#settings">
+          Settings
+        </a>
+</div>
+<!-- Ingestion & Ledger Metric Readout Box -->
+<div class="border border-outline-variant p-2 bg-surface-container-lowest">
+<div class="font-label-xs text-label-xs text-on-surface uppercase tracking-wider font-semibold border-b border-outline-variant pb-1 mb-1.5 flex justify-between items-center">
+<span>SYSTEM METRICS</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container inline-block"></span>
+</div>
+<div class="flex flex-col gap-1.5 font-data-mono text-data-mono text-on-surface-variant">
+<div class="flex justify-between items-baseline">
+<span class="text-[10px] uppercase text-outline">TOTAL ARTICLES</span>
+<span class="font-medium text-on-surface">124,850</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="text-[10px] uppercase text-outline">SOURCES</span>
+<span class="font-medium text-on-surface">142 active</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="text-[10px] uppercase text-outline">INGESTION</span>
+<span class="font-medium text-primary-container">84/sec</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN VIEWPORT: EDITORIAL & MARKET LEDGER TABLE -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest">
+<!-- Table Subheader / Filter Status Ledger Bar -->
+<div class="h-8 px-space-md border-b border-outline-variant bg-surface-container-lowest flex items-center justify-between font-column-header text-column-header uppercase tracking-wider text-outline shrink-0">
+<div class="flex items-center gap-space-lg">
+<span class="text-on-surface font-semibold">FEED: GLOBAL COMPOSITE DESK</span>
+<span class="border-l border-outline-variant pl-space-sm">DISPATCH ACTIVE</span>
+<span class="text-primary-container font-medium">REALTIME INGESTION ACTIVE</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="text-on-surface-variant">VIEW MODE: DENSE TABULAR</span>
+<span class="text-outline">|</span>
+<span class="cursor-pointer hover:text-on-surface text-on-surface">REFRESH: 1s</span>
+</div>
+</div>
+<!-- High-Density Analytical Table Viewport -->
+<div class="flex-1 overflow-auto custom-scrollbar">
+<table class="w-full text-left border-collapse border-spacing-0">
+<!-- Column Headers -->
+<thead class="sticky top-0 bg-surface-container-lowest border-b border-on-surface z-10">
+<tr class="h-8 text-on-surface font-column-header text-column-header uppercase tracking-wider">
+<th class="w-8 px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</th>
+<th class="px-space-md py-1 border-r border-outline-variant cursor-pointer hover:text-primary-container">
+<div class="flex items-center justify-between">
+<span>Headline &amp; Ledger Reference</span>
+<span class="text-[8px]">▲▼</span>
+</div>
+</th>
+<th class="w-36 px-space-md py-1 border-r border-outline-variant cursor-pointer hover:text-primary-container">
+<div class="flex items-center justify-between">
+<span>Source</span>
+<span class="text-[8px]">▲▼</span>
+</div>
+</th>
+<th class="w-32 px-space-md py-1 border-r border-outline-variant cursor-pointer hover:text-primary-container">
+<div class="flex items-center justify-between">
+<span>Timestamp</span>
+<span class="text-[8px]">▲▼</span>
+</div>
+</th>
+<th class="w-36 px-space-md py-1 border-r border-outline-variant">
+<span>Category</span>
+</th>
+<th class="w-24 px-space-md py-1 text-right border-r border-outline-variant cursor-pointer hover:text-primary-container">
+<div class="flex items-center justify-end gap-1">
+<span>Sentiment</span>
+<span class="text-[8px]">▲▼</span>
+</div>
+</th>
+<th class="w-24 px-space-md py-1 text-right">
+<div class="flex items-center justify-end gap-1">
+<span>Citations</span>
+<span class="text-[8px]">▲▼</span>
+</div>
+</th>
+</tr>
+</thead>
+<!-- Table Rows (18 Detailed News Items) -->
+<tbody class="divide-y divide-outline-variant font-data-mono text-data-mono text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Federal Reserve signals protracted rate pause amid persistent services core sticky metrics
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">fomc_minutes_09.xml</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Reuters</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:42:19 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Central Banks</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-tertiary-container font-medium tabular-nums">-0.24</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">1,492</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    TSMC expands 2nm packaging cluster in Kaohsiung to satisfy non-linear enterprise AI wafer demand
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">semi_cap_ex.tsv</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Bloomberg</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:40:02 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-primary-container text-primary-container px-1 py-0.5 text-[10px] uppercase tracking-wider">Semiconductors</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.81</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">3,120</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    European gas reserves breach 92% capacity as mild Atlantic weather suppresses thermal drawdown
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">energy_ttfm.log</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Financial Times</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:38:51 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Commodities</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-on-surface-variant tabular-nums">+0.05</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">648</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Department of Treasury executes buyback of $8.5B in benchmark coupon debt to stabilize liquidity
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">ust_issuance.dat</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Wall Street Journal</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:35:10 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Fiscal Policy</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.42</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">2,840</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Bank of Japan holds overnight target rate as wage growth indices register modest deceleration
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">boj_policy.pdf</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Nikkei Asia</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:31:40 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Central Banks</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-tertiary-container font-medium tabular-nums">-0.18</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">980</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Cloud hyperscalers revise CapEx projections upward by 18% for high-throughput optics and photonics
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">hyperscale_ai.csv</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Dow Jones</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:28:12 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-primary-container text-primary-container px-1 py-0.5 text-[10px] uppercase tracking-wider">Technology</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.67</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">4,120</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Suez container transit throughput logs 31% recovery following expanded convoy defensive escort protocols
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">freight_route.json</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Associated Press</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:24:05 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Supply Chain</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.38</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">740</td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    OPEC+ formalizes rollover of 2.2M bpd voluntary output restrictions into Q3 trading window
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">crude_brent.dat</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">CNBC</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:19:33 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Commodities</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-tertiary-container font-medium tabular-nums">-0.11</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">1,822</td>
+</tr>
+<!-- Row 9 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Swedish Central Bank Riksbank lowers repo benchmark 25bps citing deflationary import readings
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">riksbank_q2.raw</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Reuters</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:15:00 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Central Banks</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.15</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">512</td>
+</tr>
+<!-- Row 10 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    ASML confirms early delivery schedules for High-NA EUV lithography systems to Oregon research labs
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">asml_hyna.tsv</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Bloomberg</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:11:44 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-primary-container text-primary-container px-1 py-0.5 text-[10px] uppercase tracking-wider">Semiconductors</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.74</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">2,630</td>
+</tr>
+<!-- Row 11 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    UK Office for National Statistics logs headline inflation compression to 2.3% YoY
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">ons_cpi_print.dat</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Financial Times</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:08:20 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Macroeconomics</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.56</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">1,140</td>
+</tr>
+<!-- Row 12 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Cross-border Yuan clearing accounts expand 24% YoY through CIPS network settlement facilities
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">pboc_settlement.tab</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Wall Street Journal</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">14:04:19 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Geopolitics</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-on-surface-variant tabular-nums">+0.02</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">890</td>
+</tr>
+<!-- Row 13 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Enterprise software billings indicate compression in seat-expansion metrics across Mid-Cap SaaS
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">saas_retention.json</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Dow Jones</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">13:59:04 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Technology</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-tertiary-container font-medium tabular-nums">-0.52</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">1,310</td>
+</tr>
+<!-- Row 14 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Gold benchmark spot crosses technical resistance barrier at $2,420 following bullion sovereign buys
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">metals_xau.raw</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Bloomberg</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">13:54:30 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Commodities</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.49</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">2,180</td>
+</tr>
+<!-- Row 15 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    Autonomous transport pilots in Tokyo secure Level 4 commercial approval along freight corridors
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">mlit_autonomous.gov</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Nikkei Asia</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">13:48:15 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Transport</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.33</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">410</td>
+</tr>
+<!-- Row 16 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    German ZEW Economic Sentiment indicator beats consensus projection by 4.2 points
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">zew_index.csv</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Reuters</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">13:42:50 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Macroeconomics</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-primary-container font-medium tabular-nums">+0.28</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">670</td>
+</tr>
+<!-- Row 17 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    North Sea offshore wind auctions draw zero bids for fixed bottom leases under current tariff cap
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">renewable_auction.tsv</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">Financial Times</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">13:39:18 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Energy</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-tertiary-container font-medium tabular-nums">-0.64</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">1,120</td>
+</tr>
+<!-- Row 18 -->
+<tr class="hover:bg-slate-50 transition-none h-8 group border-b border-outline-variant">
+<td class="px-space-sm text-center border-r border-outline-variant">
+<input class="w-3 h-3 rounded-none border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md border-r border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<a class="font-medium text-on-surface hover:text-primary-container truncate max-w-xl" href="#">
+                    SEC finalizes regulatory clarifications regarding consolidated audit trail (CAT) funding distribution
+                  </a>
+<span class="text-outline text-[11px] truncate opacity-0 group-hover:opacity-100 transition-none">sec_release_34.txt</span>
+</div>
+</td>
+<td class="px-space-md text-on-surface-variant border-r border-outline-variant truncate">CNBC</td>
+<td class="px-space-md text-outline border-r border-outline-variant tabular-nums">13:35:01 EST</td>
+<td class="px-space-md border-r border-outline-variant">
+<span class="border border-outline-variant px-1 py-0.5 text-[10px] text-on-surface-variant uppercase tracking-wider">Regulation</span>
+</td>
+<td class="px-space-md text-right border-r border-outline-variant text-on-surface-variant tabular-nums">+0.01</td>
+<td class="px-space-md text-right text-on-surface tabular-nums">530</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- FOOTER PAGINATION & COUNTER BAR -->
+<footer class="h-9 px-margin border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between font-data-mono text-data-mono shrink-0 select-none">
+<!-- Record Counter -->
+<div class="flex items-center gap-space-md text-on-surface-variant">
+<span>Showing <strong class="text-on-surface font-semibold">1–25</strong> of <strong class="text-on-surface font-semibold">124,850</strong> articles</span>
+<span class="text-outline">|</span>
+<span class="text-outline text-[11px]">LATENCY: 14ms</span>
+</div>
+<!-- Minimal Pagination Controls -->
+<div class="flex items-center gap-1 font-column-header text-column-header uppercase tracking-wider">
+<button class="px-2 py-1 border border-outline-variant text-outline hover:text-on-surface hover:border-on-surface transition-none disabled:opacity-30" disabled="">
+            Previous
+          </button>
+<div class="flex items-center">
+<span class="px-2 py-1 bg-on-surface text-surface-container-lowest font-medium cursor-pointer">1</span>
+<span class="px-2 py-1 border border-transparent hover:border-outline-variant text-on-surface cursor-pointer">2</span>
+<span class="px-2 py-1 border border-transparent hover:border-outline-variant text-on-surface cursor-pointer">3</span>
+<span class="px-1.5 py-1 text-outline">...</span>
+<span class="px-2 py-1 border border-transparent hover:border-outline-variant text-on-surface cursor-pointer">4,994</span>
+</div>
+<button class="px-2 py-1 border border-outline-variant text-on-surface hover:border-on-surface transition-none">
+            Next
+          </button>
+</div>
+</footer>
+</main>
+</div>
+<script>
+    // Micro-interactions: Direct state switch without transitions
+    document.querySelectorAll('tbody tr').forEach(row => {
+      row.addEventListener('click', (e) => {
+        if (e.target.tagName.toLowerCase() !== 'input' && e.target.tagName.toLowerCase() !== 'a') {
+          const checkbox = row.querySelector('input[type="checkbox"]');
+          if (checkbox) checkbox.checked = !checkbox.checked;
+        }
+      });
+    });
+  </script>
+</body></html>

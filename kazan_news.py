@@ -1,4 +1,5 @@
 import feedparser
+import requests
 import pandas as pd
 import matplotlib.pyplot as plt
 import logging
@@ -17,6 +18,8 @@ RSS_FEEDS = {
 }
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+RSS_TIMEOUT = 20
+RSS_RETRIES = 2
 
 PROJECT_DIR = Path(__file__).resolve().parent
 DB_PATH = PROJECT_DIR / "news.db"
@@ -79,6 +82,58 @@ def fetch_all_feeds():
                 "link":    entry.get("link", ""),
                 "summary": entry.get("summary", "")[:300],
                 "date":    parse_date(entry),
+            })
+    return rows
+
+
+def fetch_feed(source, url):
+    """Fetch one RSS feed with a bounded timeout and retries."""
+    for attempt in range(1, RSS_RETRIES + 1):
+        try:
+            response = requests.get(url, headers=HEADERS, timeout=RSS_TIMEOUT)
+            if response.status_code in {429, 500, 502, 503, 504} and attempt < RSS_RETRIES:
+                logger.warning("[%s] HTTP %s; retry in 5 seconds", source, response.status_code)
+                import time
+                time.sleep(5)
+                continue
+            response.raise_for_status()
+            feed = feedparser.parse(response.content)
+            if getattr(feed, "bozo", False) and not feed.entries:
+                logger.error("[%s] RSS parse error: %s", source, getattr(feed, "bozo_exception", "unknown error"))
+                return None
+            return feed
+        except requests.RequestException as error:
+            if attempt >= RSS_RETRIES:
+                logger.error("[%s] RSS HTTP error after %s attempts: %s", source, attempt, error)
+                return None
+            logger.warning("[%s] RSS request failed; retry in 5 seconds: %s", source, error)
+            import time
+            time.sleep(5)
+        except Exception as error:
+            logger.exception("[%s] RSS processing error: %s", source, error)
+            return None
+    return None
+
+
+def fetch_all_feeds():
+    """Fetch all configured feeds with explicit HTTP status and timeout handling."""
+    rows = []
+    for source, url in RSS_FEEDS.items():
+        feed = fetch_feed(source, url)
+        if feed is None:
+            continue
+        entries = feed.entries
+        if not entries:
+            logger.warning("[%s] 0 entries - feed unavailable or empty", source)
+            continue
+        logger.info("[%s] received entries: %s", source, len(entries))
+        for entry in entries:
+            rows.append({
+                "source": source,
+                "title": entry.get("title", "").strip(),
+                "link": entry.get("link", ""),
+                "summary": entry.get("summary", "")[:300],
+                "date": parse_date(entry),
             })
     return rows
 

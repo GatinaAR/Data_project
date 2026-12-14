@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Media Pulse - News Analytics Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Script -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#003ea8",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#131b2e",
+            "on-error": "#ffffff",
+            "outline": "#737686",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#e6eeff",
+            "surface-variant": "#d5e3fd",
+            "tertiary-container": "#007d57",
+            "surface-container-high": "#dde9ff",
+            "secondary-container": "#dae2fd",
+            "surface-tint": "#0053db",
+            "surface-container-highest": "#d5e3fd",
+            "tertiary-fixed": "#85f8c4",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#3f465c",
+            "on-tertiary-fixed-variant": "#005137",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#006243",
+            "background": "#f8f9ff",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#b4c5ff",
+            "secondary": "#565e74",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#002114",
+            "on-tertiary-container": "#bdffdc",
+            "outline-variant": "#c3c6d7",
+            "on-surface-variant": "#434655",
+            "on-error-container": "#93000a",
+            "primary-container": "#2563eb",
+            "on-surface": "#0d1c2f",
+            "on-background": "#0d1c2f",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary-fixed-dim": "#68dba9",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-primary-container": "#eeefff",
+            "surface-dim": "#ccdbf4",
+            "primary-fixed": "#dbe1ff",
+            "secondary-fixed": "#dae2fd",
+            "on-secondary-container": "#5c647a",
+            "on-primary-fixed": "#00174b",
+            "primary": "#004ac6",
+            "surface": "#f8f9ff",
+            "surface-bright": "#f8f9ff",
+            "inverse-on-surface": "#ebf1ff",
+            "inverse-surface": "#233144",
+            "surface-container-low": "#eff4ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.375rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-2xl": "2rem",
+            "gutter-desktop": "1.25rem",
+            "space-xl": "1.5rem",
+            "space-lg": "1rem",
+            "gutter": "1rem",
+            "margin-desktop": "1.5rem",
+            "space-2xs": "0.125rem",
+            "space-md": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "data-metric": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "data-mono": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "data-metric": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "data-mono": ["11px", { "lineHeight": "14px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface h-full flex flex-col font-body-md text-body-md antialiased overflow-hidden select-none">
+<!-- ================= TOP NAVIGATION BAR (Exact Anchors & Precision Layout) ================= -->
+<header class="w-full h-14 px-margin-desktop flex items-center justify-between z-40 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shrink-0">
+<!-- Brand & Left Cluster -->
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-sm cursor-pointer">
+<div class="w-7 h-7 bg-primary rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">Media Pulse</span>
+</div>
+<div class="hidden lg:flex items-center gap-1.5 px-2 py-0.5 rounded border border-tertiary-fixed bg-surface-container-low text-tertiary font-label-sm text-label-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+        LIVE MONITOR
+      </div>
+<!-- Quick Search Bar (on_left per JSON) -->
+<div class="relative w-72 md:w-80 ml-2">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-secondary text-[16px]" data-icon="search">search</span>
+<input class="w-full h-8 pl-8 pr-12 text-body-sm font-body-sm bg-surface-container-low border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-secondary" placeholder="Search news, entities, tickers..." type="text"/>
+<span class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded text-[10px] font-data-mono bg-surface-container-highest text-secondary border border-outline-variant">⌘K</span>
+</div>
+</div>
+<!-- Center Quick Date Toggles -->
+<div class="hidden xl:flex items-center bg-surface-container-low p-0.5 rounded border border-outline-variant">
+<button class="px-2.5 py-1 text-label-md font-label-md rounded bg-surface-container-lowest text-primary font-semibold shadow-sm">Today</button>
+<button class="px-2.5 py-1 text-label-md font-label-md rounded text-secondary hover:text-on-surface transition-colors">Last 24h</button>
+<button class="px-2.5 py-1 text-label-md font-label-md rounded text-secondary hover:text-on-surface transition-colors">Past 7 Days</button>
+<button class="px-2.5 py-1 text-label-md font-label-md rounded text-secondary hover:text-on-surface transition-colors">Custom Range</button>
+</div>
+<!-- Right Trailing Cluster -->
+<div class="flex items-center gap-space-md">
+<!-- Live Stream Secondary Toggle -->
+<div class="flex items-center gap-2 bg-surface-container-low px-2.5 py-1 rounded border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-label-md font-label-md text-primary font-semibold">Live Stream</span>
+<span class="text-[10px] font-data-mono bg-primary-fixed text-primary px-1 rounded">ON</span>
+</div>
+<!-- Export Report Action -->
+<button class="h-8 px-3 rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-on-primary-fixed-variant flex items-center gap-1.5 transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+        Export Report
+      </button>
+<!-- Trailing Icon Actions -->
+<div class="flex items-center gap-1 border-l border-outline-variant pl-space-sm text-secondary">
+<button class="p-1.5 hover:bg-surface-container-low rounded text-on-surface-variant transition-colors" title="Calendar">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+<button class="relative p-1.5 hover:bg-surface-container-low rounded text-on-surface-variant transition-colors" title="Notifications">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-1 ring-white"></span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-low rounded text-on-surface-variant transition-colors" title="Terminal Adjustments">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+<!-- Analyst Profile Image Alt per JSON -->
+<div class="flex items-center gap-2 pl-space-xs border-l border-outline-variant cursor-pointer">
+<img class="w-7 h-7 rounded-full object-cover ring-1 ring-outline-variant" data-alt="Close up studio portrait of a senior financial intelligence analyst wearing spectacles and dark modern tailored workwear in a sleek architectural newsroom office with ambient glass and blue digital screen reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuSmfHFyYHi9G2RP-AXbzk9-CaUuXcj14y5cilk91D-PPXlJ1cmPQGPZD6HE-VYvnCzj7Y2PZI0JXI9pDPdgZd1S_jxteUtuTRR57pOTWu4sHDUhslKSk8M0v8ctLIKBWbVZQlI7SXo9rf3Q3Yk5fvFMYWw1yIaV14m_TljP5fBmcHvKc26wxoWgYXJu1LYtt3_blfb05vvr1uMblakXGFQRux0sanwYz4tpREbKU"/>
+<div class="hidden 2xl:flex flex-col text-left">
+<span class="text-label-sm font-label-sm font-semibold leading-tight">M. Vance</span>
+<span class="text-[10px] text-secondary font-data-mono">Lead Intelligence</span>
+</div>
+</div>
+</div>
+</header>
+<!-- ================= MAIN APP WORKSPACE ================= -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- ================= LEFT RAIL NAVIGATION ================= -->
+<aside class="w-60 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col justify-between p-space-md z-30 shrink-0">
+<div class="flex flex-col gap-space-lg">
+<!-- Terminal Header -->
+<div class="px-space-sm pb-space-sm border-b border-outline-variant">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-secondary tracking-widest">STATION</span>
+<span class="text-[10px] font-data-mono text-tertiary bg-surface-container-low px-1.5 py-0.5 rounded border border-outline-variant">ONLINE</span>
+</div>
+<div class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-inverse-on-surface mt-1">Media Pulse Terminal</div>
+<div class="text-[11px] text-secondary font-data-mono">v2.4 Live Intelligence</div>
+</div>
+<!-- Primary Navigation Tabs -->
+<nav class="flex flex-col gap-1">
+<!-- Active: Live Feed -->
+<a class="flex items-center gap-space-sm px-space-md py-space-sm bg-surface-container-high dark:bg-on-secondary-fixed-variant text-primary dark:text-inverse-primary border-l-2 border-primary font-semibold rounded-r-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span class="text-label-md font-label-md">Live Feed</span>
+<span class="ml-auto text-[10px] font-data-mono bg-primary text-on-primary px-1.5 py-0.2 rounded">1.2k</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm text-secondary dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="text-label-md font-label-md">Global Markets</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm text-secondary dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-label-md font-label-md">Entity Intelligence</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm text-secondary dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md">Sentiment Index</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm text-secondary dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-on-secondary-fixed-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<!-- CTA Action -->
+<button class="w-full py-2 px-3 bg-surface-container-low border border-primary text-primary hover:bg-primary hover:text-on-primary rounded text-label-md font-label-md flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[16px]" data-icon="add_circle">add_circle</span>
+          New Custom Monitor
+        </button>
+</div>
+<!-- Footer Tab Labels from JSON -->
+<div class="flex flex-col gap-1 border-t border-outline-variant pt-space-md">
+<a class="flex items-center gap-space-sm px-space-md py-1.5 text-secondary hover:text-on-surface hover:bg-surface-container-low rounded transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[16px]" data-icon="help">help</span>
+          Documentation
+        </a>
+<a class="flex items-center gap-space-sm px-space-md py-1.5 text-secondary hover:text-on-surface hover:bg-surface-container-low rounded transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="check_circle">check_circle</span>
+          System Health: 100%
+        </a>
+</div>
+</aside>
+<!-- ================= SECONDARY FILTER DRAWER ================= -->
+<aside class="w-64 bg-surface-container-lowest border-r border-outline-variant flex flex-col shrink-0 overflow-y-auto">
+<!-- Filter Top Action -->
+<div class="p-space-md border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
+<div class="flex items-center gap-2">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">Filters</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-data-mono font-semibold bg-primary-fixed text-on-primary-fixed-variant">6 active</span>
+</div>
+<button class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors">Reset All</button>
+</div>
+<div class="p-space-md flex flex-col gap-space-lg text-body-sm">
+<!-- 1. Time Period Segmented Pills -->
+<div>
+<label class="block text-label-sm font-label-sm text-secondary uppercase tracking-wider mb-2">Time Period</label>
+<div class="grid grid-cols-5 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant">
+<button class="py-1 text-center font-data-mono text-[11px] rounded hover:bg-surface-container-lowest text-secondary">1h</button>
+<button class="py-1 text-center font-data-mono text-[11px] rounded hover:bg-surface-container-lowest text-secondary">6h</button>
+<button class="py-1 text-center font-data-mono text-[11px] rounded bg-primary text-on-primary font-semibold">24h</button>
+<button class="py-1 text-center font-data-mono text-[11px] rounded hover:bg-surface-container-lowest text-secondary">7d</button>
+<button class="py-1 text-center font-data-mono text-[11px] rounded hover:bg-surface-container-lowest text-secondary">30d</button>
+</div>
+</div>
+<!-- 2. Sources & Outlets -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Sources &amp; Outlets</label>
+<span class="text-[10px] text-primary cursor-pointer hover:underline">Select All</span>
+</div>
+<div class="flex flex-col gap-2">
+<label class="flex items-center justify-between text-body-sm cursor-pointer group">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="group-hover:text-primary transition-colors">Reuters</span>
+</div>
+<span class="font-data-mono text-[11px] text-secondary">3,420</span>
+</label>
+<label class="flex items-center justify-between text-body-sm cursor-pointer group">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="group-hover:text-primary transition-colors">Bloomberg</span>
+</div>
+<span class="font-data-mono text-[11px] text-secondary">2,910</span>
+</label>
+<label class="flex items-center justify-between text-body-sm cursor-pointer group">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="group-hover:text-primary transition-colors">Financial Times</span>
+</div>
+<span class="font-data-mono text-[11px] text-secondary">1,840</span>
+</label>
+<label class="flex items-center justify-between text-body-sm cursor-pointer group">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="group-hover:text-primary transition-colors">Associated Press</span>
+</div>
+<span class="font-data-mono text-[11px] text-secondary">1,590</span>
+</label>
+<label class="flex items-center justify-between text-body-sm cursor-pointer group">
+<div class="flex items-center gap-2">
+<input class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="group-hover:text-primary transition-colors">Wall Street Journal</span>
+</div>
+<span class="font-data-mono text-[11px] text-secondary">1,240</span>
+</label>
+<label class="flex items-center justify-between text-body-sm cursor-pointer group">
+<div class="flex items-center gap-2">
+<input class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="group-hover:text-primary transition-colors">TechCrunch</span>
+</div>
+<span class="font-data-mono text-[11px] text-secondary">980</span>
+</label>
+</div>
+<button class="mt-2 text-[11px] text-primary font-semibold hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="expand_more">expand_more</span>
+            Show 12 more
+          </button>
+</div>
+<!-- 3. Categories with Colored Dots -->
+<div>
+<label class="block text-label-sm font-label-sm text-secondary uppercase tracking-wider mb-2">Categories</label>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 text-body-sm cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="w-2 h-2 rounded-full bg-blue-600"></span>
+<span>Technology &amp; AI</span>
+</label>
+<label class="flex items-center gap-2 text-body-sm cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+<span>Global Markets &amp; Economy</span>
+</label>
+<label class="flex items-center gap-2 text-body-sm cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="w-2 h-2 rounded-full bg-teal-600"></span>
+<span>Energy &amp; Climate</span>
+</label>
+<label class="flex items-center gap-2 text-body-sm cursor-pointer">
+<input class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span>Geopolitics</span>
+</label>
+<label class="flex items-center gap-2 text-body-sm cursor-pointer">
+<input class="w-3.5 h-3.5 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="w-2 h-2 rounded-full bg-purple-600"></span>
+<span>Life Sciences &amp; Healthcare</span>
+</label>
+</div>
+</div>
+<!-- 4. Sentiment Tone Pills -->
+<div>
+<label class="block text-label-sm font-label-sm text-secondary uppercase tracking-wider mb-2">Sentiment Tone</label>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2 py-1 rounded text-label-sm font-label-sm bg-emerald-50 text-emerald-700 border border-emerald-300 font-semibold">Bullish / Positive</button>
+<button class="px-2 py-1 rounded text-label-sm font-label-sm bg-surface-container-low text-secondary border border-outline-variant hover:text-on-surface">Neutral</button>
+<button class="px-2 py-1 rounded text-label-sm font-label-sm bg-rose-50 text-rose-700 border border-rose-300">Bearish / Negative</button>
+<button class="px-2 py-1 rounded text-label-sm font-label-sm bg-amber-50 text-amber-700 border border-amber-300">Breaking Alert</button>
+</div>
+</div>
+<!-- 5. Reach Score Range -->
+<div class="pt-2 border-t border-outline-variant">
+<div class="flex items-center justify-between mb-1">
+<label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Minimum Reach</label>
+<span class="font-data-mono text-[11px] text-primary font-semibold">500k+</span>
+</div>
+<input class="w-full accent-primary h-1 bg-surface-container-highest rounded cursor-pointer" max="5000000" min="0" step="100000" type="range" value="500000"/>
+<div class="flex justify-between text-[10px] font-data-mono text-secondary mt-1">
+<span>0</span>
+<span>2.5M</span>
+<span>10M+</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- ================= MAIN CENTER ANALYTICS & FEED ================= -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface overflow-y-auto">
+<!-- TOP METRIC KPI CARDS BAR (Modular Bento Row) -->
+<section class="p-margin-desktop pb-0">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Total Articles Analyzed</span>
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="article">article</span>
+</div>
+<div class="my-2 flex items-baseline gap-2">
+<span class="text-data-metric font-data-metric text-on-surface">124,850</span>
+<span class="inline-flex items-center text-[11px] font-data-mono font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+<span class="material-symbols-outlined text-[12px]" data-icon="arrow_upward">arrow_upward</span>
+                +18.4%
+              </span>
+</div>
+<div class="text-[11px] text-secondary font-data-mono">vs previous 24h cycle</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Active News Sources</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="rss_feed">rss_feed</span>
+</div>
+<div class="my-2 flex items-baseline gap-2">
+<span class="text-data-metric font-data-metric text-on-surface">1,420</span>
+<span class="inline-flex items-center text-[11px] font-data-mono font-semibold text-tertiary bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                99.8% uptime
+              </span>
+</div>
+<div class="text-[11px] text-secondary font-data-mono">Global ingest latency: 140ms</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Categories Tracked</span>
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="category">category</span>
+</div>
+<div class="my-2 flex items-baseline gap-2">
+<span class="text-data-metric font-data-metric text-on-surface">28</span>
+<span class="text-body-sm font-body-sm text-secondary font-medium">Sectors</span>
+</div>
+<div class="text-[11px] text-secondary font-data-mono truncate">Tech, Finance, Geopolitics leading</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Sentiment Velocity Index</span>
+<span class="material-symbols-outlined text-[16px] text-emerald-600" data-icon="speed">speed</span>
+</div>
+<div class="my-2 flex items-baseline gap-2">
+<span class="text-data-metric font-data-metric text-emerald-700">+64.2</span>
+<span class="text-[11px] font-data-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Bullish Skew</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden flex">
+<div class="bg-rose-500 w-[16%]"></div>
+<div class="bg-slate-400 w-[26%]"></div>
+<div class="bg-emerald-500 w-[58%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEED HEADER CONTROLS -->
+<section class="p-margin-desktop py-space-md flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant bg-surface">
+<!-- Sub-Tabs -->
+<div class="flex items-center gap-1">
+<button class="px-3 py-1.5 rounded text-label-md font-label-md bg-surface-container-lowest border border-outline-variant text-primary font-semibold shadow-sm flex items-center gap-1.5">
+            All Articles <span class="px-1.5 py-0.2 rounded text-[10px] font-data-mono bg-primary-fixed text-on-primary-fixed-variant">1,248</span>
+</button>
+<button class="px-3 py-1.5 rounded text-label-md font-label-md text-secondary hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-1.5">
+            Breaking Alerts <span class="px-1.5 py-0.2 rounded text-[10px] font-data-mono bg-error-container text-on-error-container font-semibold">14</span>
+</button>
+<button class="px-3 py-1.5 rounded text-label-md font-label-md text-secondary hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-1.5">
+            Market Impact <span class="px-1.5 py-0.2 rounded text-[10px] font-data-mono bg-surface-container-highest text-secondary">86</span>
+</button>
+<button class="px-3 py-1.5 rounded text-label-md font-label-md text-secondary hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-1.5">
+            Bookmarked <span class="px-1.5 py-0.2 rounded text-[10px] font-data-mono bg-surface-container-highest text-secondary">29</span>
+</button>
+</div>
+<!-- Trailing View & Filter Options -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-[11px] font-data-mono text-secondary">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+            Updated 12s ago
+          </div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<!-- Sort dropdown -->
+<div class="flex items-center gap-1 text-label-md font-label-md">
+<span class="text-secondary">Sort:</span>
+<select class="bg-surface-container-lowest border border-outline-variant rounded text-on-surface text-label-md font-label-md py-1 px-2 pr-6 focus:ring-0 focus:border-primary">
+<option>Most Recent</option>
+<option>Highest Impact</option>
+<option>Most Shared</option>
+</select>
+</div>
+<!-- View Switcher -->
+<div class="flex items-center bg-surface-container-low p-0.5 rounded border border-outline-variant">
+<button class="p-1 rounded bg-surface-container-lowest text-primary shadow-sm" title="Rich Cards View">
+<span class="material-symbols-outlined text-[16px]" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-1 rounded text-secondary hover:text-on-surface transition-colors" title="Compact Table View">
+<span class="material-symbols-outlined text-[16px]" data-icon="view_agenda">view_agenda</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ================= NEWS FEED STREAM CARDS ================= -->
+<section class="p-margin-desktop pt-space-md flex flex-col gap-space-md">
+<!-- CARD 1 (Breaking Federal Reserve) -->
+<article class="bg-surface-container-lowest p-space-md rounded border-l-4 border-l-primary border-y border-r border-outline-variant hover:border-primary/50 transition-all shadow-sm">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1.5">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm font-bold bg-error-container text-on-error-container">BREAKING</span>
+<span class="font-headline-sm font-semibold text-primary text-[13px]">Bloomberg News</span>
+<span class="text-secondary text-[11px] font-data-mono">• 4 mins ago</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-blue-50 text-blue-700 border border-blue-200">Markets</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-emerald-50 text-emerald-700 border border-emerald-300 font-data-mono font-semibold">+0.78 Bullish</span>
+<span class="text-secondary text-[11px] font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="visibility">visibility</span> Reach: 2.4M
+                </span>
+</div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface hover:text-primary transition-colors cursor-pointer">
+                Federal Reserve Signals Pause as Inflation Hits 2.1% Target Range
+              </h2>
+<p class="text-body-sm text-secondary mt-1 line-clamp-2">
+                Central bankers indicate unanimous policy easing readiness after core PCE deflator matches five-year historical averages across industrial, tech, and housing indicators. Markets rally with yields contracting across short-dated Treasuries.
+              </p>
+</div>
+<!-- Quick Actions -->
+<div class="flex items-center gap-1 text-secondary shrink-0">
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Bookmark">
+<span class="material-symbols-outlined text-[18px]" data-icon="bookmark">bookmark</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Share Entity">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-primary hover:text-on-primary rounded text-label-sm font-label-sm font-semibold border border-outline-variant transition-colors">
+                Full Analysis
+              </button>
+</div>
+</div>
+<!-- Card Footer Metrics -->
+<div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-secondary text-[11px] font-data-mono">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="format_quote">format_quote</span> 342 citations</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="repeat">repeat</span> 1.2k shares</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary" data-icon="verified">verified</span> Source Confidence: 99.4%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm uppercase text-slate-400">Entities:</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#FederalReserve</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#Inflation</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#USYields</span>
+</div>
+</div>
+</article>
+<!-- CARD 2 (Reuters Quantum) -->
+<article class="bg-surface-container-lowest p-space-md rounded border border-outline-variant hover:border-primary/50 transition-all shadow-sm">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1.5">
+<span class="font-headline-sm font-semibold text-primary text-[13px]">Reuters</span>
+<span class="text-secondary text-[11px] font-data-mono">• 18 mins ago</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-indigo-50 text-indigo-700 border border-indigo-200">Technology</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-emerald-50 text-emerald-700 border border-emerald-300 font-data-mono font-semibold">+0.84 Very Positive</span>
+<span class="text-secondary text-[11px] font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="visibility">visibility</span> Reach: 1.8M
+                </span>
+</div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface hover:text-primary transition-colors cursor-pointer">
+                Next-Gen Quantum Computing Architecture Achieves Commercial Coherence Record
+              </h2>
+<p class="text-body-sm text-secondary mt-1 line-clamp-2">
+                Breakthrough room-temperature topological qubit array sustains coherence threshold beyond 12 minutes in multi-lab trial, disrupting post-quantum cryptography roadmaps and enterprise cloud forecasts.
+              </p>
+</div>
+<div class="flex items-center gap-1 text-secondary shrink-0">
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Bookmark">
+<span class="material-symbols-outlined text-[18px]" data-icon="bookmark">bookmark</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Share">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-primary hover:text-on-primary rounded text-label-sm font-label-sm font-semibold border border-outline-variant transition-colors">
+                Full Analysis
+              </button>
+</div>
+</div>
+<div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-secondary text-[11px] font-data-mono">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="format_quote">format_quote</span> 189 citations</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="repeat">repeat</span> 840 shares</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary" data-icon="verified">verified</span> Trust Score: 98%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm uppercase text-slate-400">Entities:</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#QuantumComputing</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#QubitCoherence</span>
+</div>
+</div>
+</article>
+<!-- CARD 3 (Financial Times Energy) -->
+<article class="bg-surface-container-lowest p-space-md rounded border border-outline-variant hover:border-primary/50 transition-all shadow-sm">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1.5">
+<span class="font-headline-sm font-semibold text-primary text-[13px]">Financial Times</span>
+<span class="text-secondary text-[11px] font-data-mono">• 32 mins ago</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-emerald-50 text-emerald-700 border border-emerald-200">Energy</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-slate-100 text-slate-700 border border-slate-200 font-data-mono font-semibold">+0.42 Neutral</span>
+<span class="text-secondary text-[11px] font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="visibility">visibility</span> Reach: 890k
+                </span>
+</div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface hover:text-primary transition-colors cursor-pointer">
+                European Energy Grid Modernization Accelerates With €45B Infrastructure Bond
+              </h2>
+<p class="text-body-sm text-secondary mt-1 line-clamp-2">
+                Tranche issuance oversubscribed 3.4 times across sovereign wealth syndicates. Funds earmarked for cross-border HVDC interconnectors and distributed renewable grid load balancing across 14 member states.
+              </p>
+</div>
+<div class="flex items-center gap-1 text-secondary shrink-0">
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Bookmark">
+<span class="material-symbols-outlined text-[18px]" data-icon="bookmark">bookmark</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Share">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-primary hover:text-on-primary rounded text-label-sm font-label-sm font-semibold border border-outline-variant transition-colors">
+                Full Analysis
+              </button>
+</div>
+</div>
+<div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-secondary text-[11px] font-data-mono">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="format_quote">format_quote</span> 94 citations</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="repeat">repeat</span> 410 shares</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary" data-icon="verified">verified</span> Source Confidence: 97.2%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm uppercase text-slate-400">Entities:</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#CleanEnergyGrid</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#EuroBonds</span>
+</div>
+</div>
+</article>
+<!-- CARD 4 (Associated Press Maritime Alert) -->
+<article class="bg-surface-container-lowest p-space-md rounded border-l-4 border-l-amber-500 border-y border-r border-outline-variant hover:border-amber-500/50 transition-all shadow-sm">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1.5">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm font-bold bg-amber-100 text-amber-800">ALERT</span>
+<span class="font-headline-sm font-semibold text-primary text-[13px]">Associated Press</span>
+<span class="text-secondary text-[11px] font-data-mono">• 47 mins ago</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-amber-50 text-amber-700 border border-amber-200">Geopolitics</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-rose-50 text-rose-700 border border-rose-300 font-data-mono font-semibold">-0.31 Cautionary</span>
+<span class="text-secondary text-[11px] font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="visibility">visibility</span> Reach: 1.5M
+                </span>
+</div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface hover:text-primary transition-colors cursor-pointer">
+                Global Logistics Protocol Disruption Averted at Critical Maritime Hubs
+              </h2>
+<p class="text-body-sm text-secondary mt-1 line-clamp-2">
+                Emergency provisional labor and automation arbitration reaches agreement before mandatory port shutdown deadlines in Singapore, Rotterdam, and Suez transit corridors. Container freight indices retreat 4.2%.
+              </p>
+</div>
+<div class="flex items-center gap-1 text-secondary shrink-0">
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Bookmark">
+<span class="material-symbols-outlined text-[18px]" data-icon="bookmark">bookmark</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Share">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-primary hover:text-on-primary rounded text-label-sm font-label-sm font-semibold border border-outline-variant transition-colors">
+                Full Analysis
+              </button>
+</div>
+</div>
+<div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-secondary text-[11px] font-data-mono">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="format_quote">format_quote</span> 210 citations</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="repeat">repeat</span> 950 shares</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary" data-icon="verified">verified</span> Source Confidence: 98.1%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm uppercase text-slate-400">Entities:</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#MaritimeTrade</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#LogisticsHubs</span>
+</div>
+</div>
+</article>
+<!-- CARD 5 (TechCrunch AI Benchmarks) -->
+<article class="bg-surface-container-lowest p-space-md rounded border border-outline-variant hover:border-primary/50 transition-all shadow-sm">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1.5">
+<span class="font-headline-sm font-semibold text-primary text-[13px]">TechCrunch</span>
+<span class="text-secondary text-[11px] font-data-mono">• 1 hr ago</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-purple-50 text-purple-700 border border-purple-200">AI &amp; Tech</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-emerald-50 text-emerald-700 border border-emerald-300 font-data-mono font-semibold">+0.65 Positive</span>
+<span class="text-secondary text-[11px] font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="visibility">visibility</span> Reach: 620k
+                </span>
+</div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface hover:text-primary transition-colors cursor-pointer">
+                Open Enterprise AI Models Surge Past Proprietary Benchmarks in Autonomous Agent Tasks
+              </h2>
+<p class="text-body-sm text-secondary mt-1 line-clamp-2">
+                Independent evaluation consortium documents 91.4% task completion rate on complex financial coding paradigms, narrowing commercial inference latency by 3x at a fraction of closed-API token costs.
+              </p>
+</div>
+<div class="flex items-center gap-1 text-secondary shrink-0">
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Bookmark">
+<span class="material-symbols-outlined text-[18px]" data-icon="bookmark">bookmark</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Share">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-primary hover:text-on-primary rounded text-label-sm font-label-sm font-semibold border border-outline-variant transition-colors">
+                Full Analysis
+              </button>
+</div>
+</div>
+<div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-secondary text-[11px] font-data-mono">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="format_quote">format_quote</span> 88 citations</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="repeat">repeat</span> 680 shares</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary" data-icon="verified">verified</span> Source Confidence: 96.5%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm uppercase text-slate-400">Entities:</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#QuantumAI</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#AgenticWorkflows</span>
+</div>
+</div>
+</article>
+<!-- CARD 6 (Wall Street Journal Semiconductors) -->
+<article class="bg-surface-container-lowest p-space-md rounded border border-outline-variant hover:border-primary/50 transition-all shadow-sm">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1.5">
+<span class="font-headline-sm font-semibold text-primary text-[13px]">Wall Street Journal</span>
+<span class="text-secondary text-[11px] font-data-mono">• 1 hr ago</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-blue-50 text-blue-700 border border-blue-200">Markets</span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-emerald-50 text-emerald-700 border border-emerald-300 font-data-mono font-semibold">+0.55 Positive</span>
+<span class="text-secondary text-[11px] font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]" data-icon="visibility">visibility</span> Reach: 1.1M
+                </span>
+</div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface hover:text-primary transition-colors cursor-pointer">
+                Semiconductor Supply Chains Realign Toward Multi-Region Fab Redundancy
+              </h2>
+<p class="text-body-sm text-secondary mt-1 line-clamp-2">
+                Leading fabrication consortia formalize cross-continent wafer agreements across Arizona, Dresden, and Kumamoto, establishing buffer inventories against geopolitical bottlenecks and critical lithography delays.
+              </p>
+</div>
+<div class="flex items-center gap-1 text-secondary shrink-0">
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Bookmark">
+<span class="material-symbols-outlined text-[18px]" data-icon="bookmark">bookmark</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-low rounded hover:text-primary transition-colors" title="Share">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="px-2.5 py-1 bg-surface-container-low hover:bg-primary hover:text-on-primary rounded text-label-sm font-label-sm font-semibold border border-outline-variant transition-colors">
+                Full Analysis
+              </button>
+</div>
+</div>
+<div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-secondary text-[11px] font-data-mono">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="format_quote">format_quote</span> 112 citations</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" data-icon="repeat">repeat</span> 540 shares</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary" data-icon="verified">verified</span> Source Confidence: 99.1%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm uppercase text-slate-400">Entities:</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#SemiconductorFab</span>
+<span class="bg-surface-container-low px-1.5 py-0.5 rounded text-[10px] text-on-surface hover:text-primary cursor-pointer">#WaferCapacity</span>
+</div>
+</div>
+</article>
+<!-- PAGINATION & STREAM STATUS BAR -->
+<div class="p-space-md bg-surface-container-lowest rounded border border-outline-variant flex items-center justify-between text-secondary text-body-sm mb-margin-desktop">
+<div class="flex items-center gap-2 font-data-mono text-[12px]">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Showing 6 of 1,248 real-time articles
+          </div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded border border-outline-variant text-[11px] font-label-md hover:bg-surface-container-low text-secondary">Previous</button>
+<span class="font-data-mono text-[11px] px-2 text-on-surface">Page 1 of 208</span>
+<button class="px-2.5 py-1 rounded border border-outline-variant text-[11px] font-label-md bg-surface-container-low hover:bg-surface-container text-primary font-semibold">Next Stream Batch</button>
+</div>
+</div>
+</section>
+</main>
+<!-- ================= RIGHT ANALYTICAL INSIGHTS PANEL ================= -->
+<aside class="w-80 bg-surface-container-lowest border-l border-outline-variant flex flex-col shrink-0 overflow-y-auto hidden xl:flex">
+<!-- Panel Title -->
+<div class="p-space-md border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="query_stats">query_stats</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">Intelligence Insights</span>
+</div>
+<span class="text-[10px] font-data-mono text-secondary bg-surface-container-low px-2 py-0.5 rounded border border-outline-variant">LIVE SYNC</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-lg">
+<!-- Activity Chart Card: Hourly Ingestion Volume Histogram -->
+<div class="bg-surface-container-low/50 p-space-md rounded border border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm uppercase text-secondary font-bold">Hourly Article Ingestion Volume</span>
+<span class="font-data-mono text-[11px] text-primary font-bold">Peak: 14:00</span>
+</div>
+<!-- Micro Tabular Histogram Visualization -->
+<div class="h-28 flex items-end justify-between gap-1 pt-4 pb-1 border-b border-outline-variant">
+<!-- 00:00 -->
+<div class="flex-1 flex flex-col items-center gap-1 group relative">
+<div class="w-full bg-primary/20 hover:bg-primary transition-all rounded-t" style="height: 25%;"></div>
+<span class="text-[9px] font-data-mono text-secondary">00</span>
+</div>
+<!-- 04:00 -->
+<div class="flex-1 flex flex-col items-center gap-1 group relative">
+<div class="w-full bg-primary/20 hover:bg-primary transition-all rounded-t" style="height: 18%;"></div>
+<span class="text-[9px] font-data-mono text-secondary">04</span>
+</div>
+<!-- 08:00 -->
+<div class="flex-1 flex flex-col items-center gap-1 group relative">
+<div class="w-full bg-primary/40 hover:bg-primary transition-all rounded-t" style="height: 60%;"></div>
+<span class="text-[9px] font-data-mono text-secondary">08</span>
+</div>
+<!-- 12:00 -->
+<div class="flex-1 flex flex-col items-center gap-1 group relative">
+<div class="w-full bg-primary/70 hover:bg-primary transition-all rounded-t" style="height: 85%;"></div>
+<span class="text-[9px] font-data-mono text-secondary">12</span>
+</div>
+<!-- 14:00 Peak -->
+<div class="flex-1 flex flex-col items-center gap-1 group relative">
+<div class="w-full bg-primary hover:bg-on-primary-fixed-variant transition-all rounded-t" style="height: 100%;"></div>
+<span class="text-[9px] font-data-mono font-bold text-primary">14</span>
+</div>
+<!-- 16:00 -->
+<div class="flex-1 flex flex-col items-center gap-1 group relative">
+<div class="w-full bg-primary/80 hover:bg-primary transition-all rounded-t" style="height: 78%;"></div>
+<span class="text-[9px] font-data-mono text-secondary">16</span>
+</div>
+<!-- 18:00 -->
+<div class="flex-1 flex flex-col items-center gap-1 group relative">
+<div class="w-full bg-primary/50 hover:bg-primary transition-all rounded-t" style="height: 48%;"></div>
+<span class="text-[9px] font-data-mono text-secondary">18</span>
+</div>
+<!-- 20:00 (Current) -->
+<div class="flex-1 flex flex-col items-center gap-1 group relative">
+<div class="w-full bg-primary/60 hover:bg-primary transition-all rounded-t" style="height: 62%;"></div>
+<span class="text-[9px] font-data-mono text-secondary">20</span>
+</div>
+</div>
+<div class="flex justify-between items-center text-[10px] font-data-mono text-secondary mt-2">
+<span>Avg: 5.2k articles/hr</span>
+<span class="text-emerald-700 font-semibold">+12% vs yesterday</span>
+</div>
+</div>
+<!-- Category Volume Share Breakdown -->
+<div class="bg-surface-container-low/50 p-space-md rounded border border-outline-variant">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-sm font-label-sm uppercase text-secondary font-bold">Volume Share by Category</span>
+<span class="font-data-mono text-[11px] text-secondary">Total: 100%</span>
+</div>
+<!-- Color segmented horizontal bar representation -->
+<div class="w-full h-3 rounded flex overflow-hidden mb-3 border border-outline-variant">
+<div class="bg-blue-600" style="width: 38%" title="Technology 38%"></div>
+<div class="bg-emerald-600" style="width: 27%" title="Markets 27%"></div>
+<div class="bg-amber-500" style="width: 16%" title="Geopolitics 16%"></div>
+<div class="bg-teal-600" style="width: 11%" title="Energy 11%"></div>
+<div class="bg-purple-600" style="width: 8%" title="Others 8%"></div>
+</div>
+<!-- Legend list -->
+<div class="flex flex-col gap-1.5 text-[11px] font-data-mono">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Technology &amp; AI</span>
+<span class="font-semibold text-on-surface">38% (47.4k)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Markets &amp; Economy</span>
+<span class="font-semibold text-on-surface">27% (33.7k)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Geopolitics</span>
+<span class="font-semibold text-on-surface">16% (19.9k)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-teal-600"></span> Energy &amp; Climate</span>
+<span class="font-semibold text-on-surface">11% (13.7k)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-600"></span> Others</span>
+<span class="font-semibold text-on-surface">8% (10.1k)</span>
+</div>
+</div>
+</div>
+<!-- Sentiment Dispersion Card -->
+<div class="bg-surface-container-low/50 p-space-md rounded border border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm uppercase text-secondary font-bold">Sentiment Dispersion</span>
+<span class="text-[10px] font-data-mono bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">NET POSITIVE</span>
+</div>
+<div class="space-y-2 mt-2">
+<div>
+<div class="flex justify-between text-[11px] font-data-mono mb-1">
+<span class="text-emerald-700 font-semibold">Positive Sentiment</span>
+<span class="text-emerald-700 font-bold">58%</span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-full rounded-full" style="width: 58%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-data-mono mb-1">
+<span class="text-slate-600">Neutral Tone</span>
+<span class="text-slate-600 font-bold">26%</span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-slate-500 h-full rounded-full" style="width: 26%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-data-mono mb-1">
+<span class="text-rose-700 font-semibold">Negative Sentiment</span>
+<span class="text-rose-700 font-bold">16%</span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-rose-500 h-full rounded-full" style="width: 16%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Trending Entities & Keywords -->
+<div class="bg-surface-container-low/50 p-space-md rounded border border-outline-variant">
+<div class="flex items-center justify-between mb-2.5">
+<span class="text-label-sm font-label-sm uppercase text-secondary font-bold">Top Trending Entities</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant hover:border-primary cursor-pointer transition-colors">
+<span class="font-data-mono text-[11px] font-semibold text-primary">#QuantumAI</span>
+<span class="text-[10px] font-data-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1 rounded font-bold">+42% velocity</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant hover:border-primary cursor-pointer transition-colors">
+<span class="font-data-mono text-[11px] font-semibold text-on-surface">#FederalReserve</span>
+<span class="text-[10px] font-data-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1 rounded font-bold">+35% velocity</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant hover:border-primary cursor-pointer transition-colors">
+<span class="font-data-mono text-[11px] font-semibold text-on-surface">#CleanEnergyGrid</span>
+<span class="text-[10px] font-data-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-1 rounded font-bold">+28% velocity</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant hover:border-primary cursor-pointer transition-colors">
+<span class="font-data-mono text-[11px] font-semibold text-on-surface">#SemiconductorFab</span>
+<span class="text-[10px] font-data-mono text-primary bg-blue-50 border border-blue-200 px-1 rounded font-bold">+19% velocity</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-lowest rounded border border-outline-variant hover:border-primary cursor-pointer transition-colors">
+<span class="font-data-mono text-[11px] font-semibold text-on-surface">#MaritimeTrade</span>
+<span class="text-[10px] font-data-mono text-amber-700 bg-amber-50 border border-amber-200 px-1 rounded font-bold">+14% velocity</span>
+</div>
+</div>
+</div>
+<!-- Terminal Status Card -->
+<div class="p-3 bg-surface-container-low rounded border border-outline-variant text-[11px] font-data-mono text-secondary flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>WebSocket Pipe: connected</span>
+</div>
+<span class="text-[10px] text-slate-400">TLS 1.3</span>
+</div>
+</div>
+</aside>
+</div>
+<!-- Interactive Keyboard / Feed Handler Script -->
+<script>
+    document.addEventListener('keydown', (e) => {
+      // Cmd/Ctrl + K focus search
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) searchInput.focus();
+      }
+    });
+  </script>
+</body></html>

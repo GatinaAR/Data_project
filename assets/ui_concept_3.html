@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Media Pulse — Editorial Intelligence Desk</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fcf9f4",
+            "surface-container": "#f0ede9",
+            "tertiary": "#825100",
+            "on-surface": "#1c1c19",
+            "on-tertiary-container": "#fffbff",
+            "inverse-surface": "#31302d",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-background": "#1c1c19",
+            "inverse-primary": "#ffb599",
+            "secondary-fixed": "#ffd9e2",
+            "surface-dim": "#dcdad5",
+            "on-primary-container": "#fffbff",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#ebe8e3",
+            "outline-variant": "#e2bfb2",
+            "outline": "#8e7166",
+            "background": "#fcf9f4",
+            "on-surface-variant": "#5a4138",
+            "primary-container": "#cc4900",
+            "surface-tint": "#a73a00",
+            "on-primary-fixed": "#370e00",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#e5e2dd",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#ffb1c7",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-secondary-fixed": "#3f001c",
+            "tertiary-container": "#a36700",
+            "surface-bright": "#fcf9f4",
+            "on-secondary-container": "#fffbff",
+            "primary": "#a33900",
+            "surface-container-low": "#f6f3ee",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-fixed-variant": "#8e0048",
+            "secondary-container": "#da2676",
+            "inverse-on-surface": "#f3f0eb",
+            "surface-variant": "#e5e2dd",
+            "on-error": "#ffffff",
+            "tertiary-fixed": "#ffddb8",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#ffb599",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#7f2b00",
+            "secondary": "#b5005d",
+            "primary-fixed": "#ffdbce"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "2.5rem",
+            "margin-mobile": "1.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "title-md": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "headline-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .warm-shadow {
+      box-shadow: 0 4px 20px -2px rgba(120, 53, 15, 0.05), 0 2px 6px -1px rgba(120, 53, 15, 0.03);
+    }
+    .warm-shadow-hover:hover {
+      box-shadow: 0 12px 30px -4px rgba(120, 53, 15, 0.08), 0 4px 10px -2px rgba(120, 53, 15, 0.04);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Desktop Top Navigation Bar (Shared Component: TopNavBar Anchor) -->
+<header class="sticky top-0 z-30 bg-surface shadow-sm">
+<div class="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin flex justify-between items-center py-space-sm">
+<!-- Brand & Search cluster -->
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs cursor-pointer">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<span class="text-headline-md font-headline-md font-extrabold text-primary tracking-tight">Media Pulse</span>
+</div>
+<!-- In-Header Search with Sand Fill -->
+<div class="relative hidden lg:block w-72">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-title-md">search</span>
+</span>
+<input class="w-full pl-9 pr-12 py-1.5 bg-surface-container-low border border-outline-variant/30 rounded-xl text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" placeholder="Search stories, topics, outlets..." type="text"/>
+<span class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none">
+<kbd class="text-label-sm font-label-sm px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant/40 text-on-surface-variant">⌘K</kbd>
+</span>
+</div>
+</div>
+<!-- Navigation Links (Active: Feed) -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="#feed">Feed</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-150 font-label-md text-label-md" href="#analytics">Analytics</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-150 font-label-md text-label-md" href="#trends">Trends</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-150 font-label-md text-label-md" href="#archive">Archive</a>
+</nav>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-space-sm">
+<!-- Date Range Filter Chips -->
+<div class="hidden xl:flex items-center bg-surface-container-low p-1 rounded-xl border border-outline-variant/30 text-label-sm font-label-sm">
+<button class="px-3 py-1 rounded-lg bg-surface-container-lowest text-primary font-semibold shadow-xs">Today</button>
+<button class="px-3 py-1 rounded-lg text-on-surface-variant hover:text-primary transition-colors">This Week</button>
+<button class="px-3 py-1 rounded-lg text-on-surface-variant hover:text-primary transition-colors">Custom</button>
+</div>
+<div class="h-5 w-px bg-outline-variant/40 hidden xl:block mx-1"></div>
+<!-- Trailing Icon Actions -->
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-150" title="Date Selector">
+<span class="material-symbols-outlined text-title-md">calendar_today</span>
+</button>
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-150" title="Editorial Controls">
+<span class="material-symbols-outlined text-title-md">tune</span>
+</button>
+<button class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-150" title="Notifications">
+<span class="material-symbols-outlined text-title-md">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface"></span>
+</button>
+<!-- User Profile Avatar -->
+<div class="flex items-center gap-2 pl-2">
+<img class="w-9 h-9 rounded-xl object-cover ring-2 ring-primary/20 shadow-xs" data-alt="Close-up portrait of an editorial media director in warm natural lighting wearing sophisticated architectural glasses, warm neutral color grading with soft glowing tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2Wc3G4mqR-wn_LBR2aO1Xb1gag_I44qa-SV7RNfrPzAhPwvGzhEVGwkr-NveAy4cVMQDEpEvQAAYoXWMfA3XC5QoSaUlOxxwDTJfp0i_8gt3i-uRkRHE06pvjEhrVwghVSIqzU_esAb5ED2z-XbUFwXBnYfMHIVQsUhhSZ1fmSpQI_8zFo6NNbFg-EPeTEykDgVICpH_WuM_7_6kBnyXc4JtGVDaPqf1vYOJQNbw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas Container -->
+<main class="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin pt-space-lg pb-space-xl">
+<!-- Hero Editorial Headline & Live Ticker Bar -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-space-lg">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm uppercase tracking-wider font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Live Stream Ingestion
+          </span>
+<span class="text-on-surface-variant text-label-sm font-label-sm">Updated 2 minutes ago • 1,428 sources active</span>
+</div>
+<h1 class="text-display-lg font-display-lg text-on-surface tracking-tight">Today's Intelligence Feed</h1>
+</div>
+<!-- Quick Action Filter Hub -->
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant text-label-md font-label-md">Priority:</span>
+<button class="px-3.5 py-1.5 rounded-xl bg-primary text-on-primary text-label-md font-label-md font-medium shadow-sm hover:opacity-95 transition-all">All Breaking</button>
+<button class="px-3.5 py-1.5 rounded-xl bg-surface-container text-on-surface-variant text-label-md font-label-md hover:bg-surface-container-high transition-colors">High Velocity</button>
+<button class="px-3.5 py-1.5 rounded-xl bg-surface-container text-on-surface-variant text-label-md font-label-md hover:bg-surface-container-high transition-colors">Original Scoop</button>
+</div>
+</div>
+<!-- Section 2: Top Visual Analytics Dashboard Strip (3 Visual Cards) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-space-xl">
+<!-- Card 1: 24-Hour Ingestion & Coverage Velocity (6 cols) -->
+<div class="md:col-span-12 lg:col-span-6 bg-surface-container-lowest rounded-3xl p-space-lg warm-shadow border border-outline-variant/20 flex flex-col justify-between transition-all duration-200">
+<div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="text-label-sm font-label-sm font-semibold uppercase tracking-wider text-primary">Coverage Velocity</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mt-0.5">24-Hour Story Ingestion & Pick-up</h2>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm font-bold">
+<span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+              +24.8% Spike
+            </div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Global editorial volume reached a peak cluster between 14:00 - 16:30 UTC following concurrent semiconductor & policy releases.</p>
+</div>
+<!-- Custom Vector Smooth Curved Chart -->
+<div class="mt-4 pt-2">
+<div class="relative h-44 w-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 500 150">
+<defs>
+<lineargradient id="gradientCoverage" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#EA580C" stop-opacity="0.32"></stop>
+<stop offset="60%" stop-color="#DB2777" stop-opacity="0.10"></stop>
+<stop offset="100%" stop-color="#FAF7F2" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="lineStroke" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#EA580C"></stop>
+<stop offset="70%" stop-color="#DB2777"></stop>
+<stop offset="100%" stop-color="#a33900"></stop>
+</lineargradient>
+</defs>
+<!-- Subtle Gridlines -->
+<line stroke="#f0ede9" stroke-dasharray="3 3" x1="0" x2="500" y1="30" y2="30"></line>
+<line stroke="#f0ede9" stroke-dasharray="3 3" x1="0" x2="500" y1="75" y2="75"></line>
+<line stroke="#f0ede9" stroke-dasharray="3 3" x1="0" x2="500" y1="120" y2="120"></line>
+<!-- Area Fill -->
+<path d="M0,130 C70,120 110,95 160,85 C210,75 250,110 300,50 C330,12 370,18 410,42 C450,65 480,35 500,25 L500,150 L0,150 Z" fill="url(#gradientCoverage)"></path>
+<!-- Path Line -->
+<path d="M0,130 C70,120 110,95 160,85 C210,75 250,110 300,50 C330,12 370,18 410,42 C450,65 480,35 500,25" fill="none" stroke="url(#lineStroke)" stroke-linecap="round" stroke-width="3"></path>
+<!-- High Velocity Peak Marker at 14:00 (Point 330, 12) -->
+<circle cx="330" cy="12" fill="#DB2777" r="5" stroke="#ffffff" stroke-width="2.5"></circle>
+</svg>
+<!-- Floating Data Callout at Peak -->
+<div class="absolute top-0 left-[62%] -translate-x-1/2 -translate-y-2 bg-on-surface text-surface text-label-sm font-label-sm px-2.5 py-1 rounded-lg shadow-md flex items-center gap-1.5 pointer-events-none">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>14:00 Peak • 4,820 Stories/hr</span>
+</div>
+</div>
+<!-- Timeline X-Axis Markers -->
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant/80 mt-2 px-1">
+<span>00:00</span>
+<span>04:00</span>
+<span>08:00</span>
+<span class="text-primary font-bold">12:00</span>
+<span class="text-secondary font-bold">16:00 (Peak)</span>
+<span>20:00</span>
+<span>23:59</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Sector & Category Distribution (Donut Breakdown) (4 cols) -->
+<div class="md:col-span-6 lg:col-span-4 bg-surface-container-lowest rounded-3xl p-space-lg warm-shadow border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<span class="text-label-sm font-label-sm font-semibold uppercase tracking-wider text-secondary">Thematic Focus</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mt-0.5">Sector Volume Distribution</h2>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-body-lg">info</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Continuous cross-platform categorization across top 50 wire syndicates.</p>
+</div>
+<div class="flex items-center justify-between gap-4 my-auto py-3">
+<!-- Donut SVG Visualization -->
+<div class="relative w-36 h-36 flex-shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<!-- Background circle -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#f6f3ee" stroke-width="14"></circle>
+<!-- Tech & AI 38% -> 238.7 total perimeter (2*pi*38 = 238.7). 38% = 90.7 -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#EA580C" stroke-dasharray="90.7 238.7" stroke-dashoffset="0" stroke-width="14"></circle>
+<!-- Global Markets 26% -> 62.0 -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#DB2777" stroke-dasharray="62 238.7" stroke-dashoffset="-90.7" stroke-width="14"></circle>
+<!-- Energy 19% -> 45.3 -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#a36700" stroke-dasharray="45.3 238.7" stroke-dashoffset="-152.7" stroke-width="14"></circle>
+<!-- Geopolitics 17% -> 40.5 -->
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#8e7166" stroke-dasharray="40.5 238.7" stroke-dashoffset="-198" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="text-title-md font-title-md text-on-surface">3.8k</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Articles</span>
+</div>
+</div>
+<!-- Breakdown Legend -->
+<div class="space-y-2 flex-grow">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#EA580C]"></span> Tech & AI
+              </span>
+<span class="font-bold text-on-surface">38%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#DB2777]"></span> Markets
+              </span>
+<span class="font-bold text-on-surface">26%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#a36700]"></span> Clean Energy
+              </span>
+<span class="font-bold text-on-surface">19%</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-[#8e7166]"></span> Geopolitics
+              </span>
+<span class="font-bold text-on-surface">17%</span>
+</div>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/20 flex justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Leading Source: Bloomberg</span>
+<a class="text-primary font-semibold hover:underline" href="#trends">Explore Segments →</a>
+</div>
+</div>
+<!-- Card 3: Sentiment Barometer & Velocity Thermometer (2 cols desktop) -->
+<div class="md:col-span-6 lg:col-span-2 bg-surface-container-lowest rounded-3xl p-space-lg warm-shadow border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<span class="text-label-sm font-label-sm font-semibold uppercase tracking-wider text-tertiary">Tone Index</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mt-0.5">Sentiment</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Aggregated positive tilt across technology & green asset narratives.</p>
+</div>
+<div class="my-auto py-2 text-center">
+<div class="text-display-lg font-display-lg text-primary tracking-tight font-extrabold">+68%</div>
+<span class="inline-block px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm font-semibold uppercase">Bullish Lean</span>
+<!-- Sunset Spectrum Bar -->
+<div class="w-full bg-surface-container-high h-2.5 rounded-full mt-4 overflow-hidden p-0.5">
+<div class="h-full rounded-full bg-gradient-to-r from-tertiary via-primary to-secondary w-[68%]"></div>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant/70 mt-1.5">
+<span>Skeptical</span>
+<span>Optimistic</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-2.5 text-center text-label-sm font-label-sm text-on-surface-variant">
+          Confidence score: <strong class="text-on-surface">94.2%</strong>
+</div>
+</div>
+</section>
+<!-- Section 3: Main Article Feed (Curated Single-Column Editorial Canvas) -->
+<section class="max-w-4xl mx-auto">
+<!-- Feed Filter Header Bar -->
+<div class="flex flex-wrap items-center justify-between pb-space-md mb-space-md border-b border-outline-variant/30 gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: 'FILL' 1;">newspaper</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Curated Editorial Stories</h2>
+<span class="text-label-md font-label-md px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">32 Top Signals</span>
+</div>
+<!-- Topic Pills Quick Selector -->
+<div class="flex items-center gap-1.5 overflow-x-auto text-label-sm font-label-sm py-1">
+<button class="px-3 py-1 rounded-full bg-primary text-on-primary font-medium">All Disciplines</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors">Semiconductors</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors">Grid Scale</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors">Macro Assets</button>
+</div>
+</div>
+<!-- Feed Container -->
+<div class="space-y-space-lg">
+<!-- ARTICLE CARD 1: Photonic Chips (Large Side-Thumbnail Feature) -->
+<article class="bg-surface-container-lowest rounded-3xl p-6 md:p-7 warm-shadow warm-shadow-hover transition-all duration-300 border border-outline-variant/20 flex flex-col md:flex-row gap-6 items-start">
+<!-- Article Media -->
+<div class="w-full md:w-72 h-52 md:h-56 flex-shrink-0 relative overflow-hidden rounded-2xl">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="An ethereal high-tech cleanroom laboratory exhibiting a cutting-edge photonic quantum microchip illuminated by coherent amber and vivid coral laser conduits, shot with soft cinematic bokeh and warm studio glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvxkS_mmjjdEy_pMQZUH-_ctOk7iITodgv4VW9J4ySkD5Tc278M-M4Rm9ljnmc1c0iW3JaB1AgOE6NST-RL1b6F8bYXuDayE4NREQeffmfObFFoa0SghHg1ZNe9qqZv7XQ9bLjaXuMcRClEGQrwE4iCCpi62TuvRH113QBVch0QRcnCYGxZEqufZhCz6evBwHWvYyQ-aVF7rVj1_nEw-va4XPfWJmwd2XM6LVmxjs"/>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 rounded-full bg-primary text-on-primary text-label-sm font-label-sm font-semibold shadow-sm">
+                Deep Tech
+              </span>
+</div>
+</div>
+<!-- Content Body -->
+<div class="flex flex-col justify-between flex-grow h-full space-y-3">
+<div>
+<!-- Source Metadata Row -->
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mb-2">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold text-[10px]">W</span>
+<span class="font-semibold text-on-surface">Wired Science Desk</span>
+<span>•</span>
+<span>24 mins ago</span>
+<span>•</span>
+<span class="flex items-center gap-1 text-on-surface-variant/80">
+<span class="material-symbols-outlined text-sm">schedule</span> 4 min read
+                </span>
+</div>
+<!-- Expressive Headline -->
+<h3 class="text-headline-md font-headline-md text-on-surface tracking-tight leading-snug hover:text-primary transition-colors cursor-pointer">
+                Next-Generation Photonic Chips Shatter Energy Efficiency Records by Replacing Copper with Guided Light
+              </h3>
+<!-- 2-3 Line Narrative Excerpt -->
+<p class="text-body-md font-body-md text-on-surface-variant mt-2 line-clamp-2 leading-relaxed">
+                Researchers at European synchrotron facilities confirmed optical interconnects achieved 85% thermal reduction in hyper-density cluster tests, triggering immediate capital migration across cloud fabric providers.
+              </p>
+</div>
+<!-- Interaction Footer -->
+<div class="pt-3 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<!-- Sentiment Pill -->
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm font-semibold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">insights</span>
+                  +0.88 Bullish
+                </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">forum</span> 42 citations
+                </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Bookmark story">
+<span class="material-symbols-outlined text-title-md">bookmark</span>
+</button>
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Share intelligence brief">
+<span class="material-symbols-outlined text-title-md">share</span>
+</button>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md font-bold transition-all pl-1" href="#article-full">
+<span>Read Full Story</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- ARTICLE CARD 2: Renewable Capacity (Editorial Card with Pull-Quote Insight) -->
+<article class="bg-surface-container-lowest rounded-3xl p-6 md:p-7 warm-shadow warm-shadow-hover transition-all duration-300 border border-outline-variant/20 flex flex-col md:flex-row gap-6 items-start">
+<!-- Article Media -->
+<div class="w-full md:w-72 h-52 md:h-56 flex-shrink-0 relative overflow-hidden rounded-2xl">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Vast rolling offshore wind and floating solar photovoltaic installation bathed in a warm golden hour sunset with rich orange reflections on the ocean surface, documentary style photojournalism" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtcnXyaOlIUcHVktP0s_CRmv8pYDZY1YN1ZD6ffbwjs1khPguaP9BcllfEhU8S2ptJkfcQ2D2H_MeAOjK7En81Gf6Q5NYpUkvW5Jaz_eyjYyq1NOc4_maTG3bZA3CTCjlsNl2kEPq5MoTALC9hZIt7z5TqAywQIpuynbcnFJlXXiDqKCcJS2I1EEmRsE4ls2LgFVoK3YjBiqMf1eW20OfMzRq--1gcPXhISFZ0oC4"/>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-label-sm font-semibold shadow-sm">
+                Clean Energy & Grid
+              </span>
+</div>
+</div>
+<!-- Content Body -->
+<div class="flex flex-col justify-between flex-grow h-full space-y-3">
+<div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mb-2">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-secondary font-bold text-[10px]">FT</span>
+<span class="font-semibold text-on-surface">Financial Times Energy</span>
+<span>•</span>
+<span>1 hour ago</span>
+<span>•</span>
+<span class="flex items-center gap-1 text-on-surface-variant/80">
+<span class="material-symbols-outlined text-sm">schedule</span> 5 min read
+                </span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface tracking-tight leading-snug hover:text-primary transition-colors cursor-pointer">
+                Global Renewable Capacity Surpasses Baseline Fossil Generation Benchmark Ahead of Paris Timelines
+              </h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2 line-clamp-2 leading-relaxed">
+                Accelerated sodium-ion utility installations and high-voltage direct-current (HVDC) transmission lines across Eurasia led to an unprecedented 320GW net additions in the third quarter alone.
+              </p>
+</div>
+<!-- Micro Pull Quote callout as specified in Style Guidance -->
+<div class="bg-tertiary-fixed/30 border-l-4 border-tertiary px-3 py-2 rounded-r-xl text-label-sm font-label-sm text-on-surface-variant italic">
+              "We have entered the inflection phase where installation economics outpace speculative fossil subsidization."
+            </div>
+<!-- Interaction Footer -->
+<div class="pt-3 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm font-semibold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                  +0.92 Velocity
+                </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">forum</span> 88 citations
+                </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Bookmark story">
+<span class="material-symbols-outlined text-title-md">bookmark</span>
+</button>
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Share intelligence brief">
+<span class="material-symbols-outlined text-title-md">share</span>
+</button>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md font-bold transition-all pl-1" href="#article-full">
+<span>Read Full Story</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- ARTICLE CARD 3: Central Bank Sovereignty & Digital Settlement -->
+<article class="bg-surface-container-lowest rounded-3xl p-6 md:p-7 warm-shadow warm-shadow-hover transition-all duration-300 border border-outline-variant/20 flex flex-col md:flex-row gap-6 items-start">
+<!-- Article Media -->
+<div class="w-full md:w-72 h-52 md:h-56 flex-shrink-0 relative overflow-hidden rounded-2xl">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="A modern architectural central banking atrium in Zurich with ambient warm limestone textures, subtle geometric glass reflections, and sophisticated financial figures projected softly in warm orange and bronze light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3jmJEtb8-qZzbjUVuvoxw90U_J066dUcJR4ddjYx89pdtbAwM9X6gz6XEBgcseJy821Zk2l6DJ7rAXkp11ta_gtnqix9JFgFft53xQ6es2FS3dvUQmTg1x-AZNboNO_JVfG_XkUj9-B8TVNFoJM7G-SwHHvt75Faa1gIxi_ANtC5IzPNRr1JOQ_GPW-hQtcuNJeNiTmrfRSRP_W8typng6AmH5IoQjHL3-jplrrE"/>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container text-label-sm font-label-sm font-semibold shadow-sm">
+                Sovereign Finance
+              </span>
+</div>
+</div>
+<!-- Content Body -->
+<div class="flex flex-col justify-between flex-grow h-full space-y-3">
+<div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mb-2">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-tertiary font-bold text-[10px]">BB</span>
+<span class="font-semibold text-on-surface">Bloomberg Terminal Wire</span>
+<span>•</span>
+<span>2 hours ago</span>
+<span>•</span>
+<span class="flex items-center gap-1 text-on-surface-variant/80">
+<span class="material-symbols-outlined text-sm">schedule</span> 6 min read
+                </span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface tracking-tight leading-snug hover:text-primary transition-colors cursor-pointer">
+                Central Banks Signal Coordinated Transition Toward Wholesale Digital Sovereign Asset Clearing
+              </h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2 line-clamp-2 leading-relaxed">
+                A joint memorandum released in Basel outlines a unified interoperability protocol for tokenized wholesale repo markets, bypassing traditional correspondent networks to minimize cross-border liquidity latency.
+              </p>
+</div>
+<!-- Interaction Footer -->
+<div class="pt-3 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm font-semibold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">balance</span>
+                  Neutral-Bullish
+                </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">forum</span> 64 citations
+                </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Bookmark story">
+<span class="material-symbols-outlined text-title-md">bookmark</span>
+</button>
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Share intelligence brief">
+<span class="material-symbols-outlined text-title-md">share</span>
+</button>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md font-bold transition-all pl-1" href="#article-full">
+<span>Read Full Story</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- ARTICLE CARD 4: Space Logistics & Orbital Manufacturing -->
+<article class="bg-surface-container-lowest rounded-3xl p-6 md:p-7 warm-shadow warm-shadow-hover transition-all duration-300 border border-outline-variant/20 flex flex-col md:flex-row gap-6 items-start">
+<div class="w-full md:w-72 h-52 md:h-56 flex-shrink-0 relative overflow-hidden rounded-2xl">
+<img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="A futuristic commercial space station module orbiting high above Earth with visible atmospheric curvature illuminated by radiant sunrise orange flares and warm gold solar array reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3GufahzcFnaZzLWVDOtWGE0sH4bcR5xp0OdQLIjoz91As8aVZNWYEMct9uEaZx7kiAHNBdjVlQw-P_o1fMzGxARGBHW509G9-dHjSPnomRRU6yMiA3pNbSfxDDalAdnjsoYDPOk0Fzpv7t1YpnFXEj_CY2ftSE0d4q9ANDhlrNjYkapv7uh62A884tqwwv0N9HRvi_IL9bSL3-2XUodcFsl6kTFUez9I5GuKivrY"/>
+<div class="absolute top-3 left-3">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-label-sm font-label-sm font-semibold shadow-sm">
+                Orbital Tech
+              </span>
+</div>
+</div>
+<div class="flex flex-col justify-between flex-grow h-full space-y-3">
+<div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mb-2">
+<span class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold text-[10px]">RE</span>
+<span class="font-semibold text-on-surface">Reuters Aerospace</span>
+<span>•</span>
+<span>3 hours ago</span>
+<span>•</span>
+<span class="flex items-center gap-1 text-on-surface-variant/80">
+<span class="material-symbols-outlined text-sm">schedule</span> 3 min read
+                </span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface tracking-tight leading-snug hover:text-primary transition-colors cursor-pointer">
+                First Commercial Microgravity Fiber Factory Returns Terrestrial Batch with Zero Impurity Defects
+              </h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2 line-clamp-2 leading-relaxed">
+                Autonomous reentry capsule payload yielded 12 kilometers of ultra-pure ZBLAN optical cable manufactured under low-Earth microgravity, demonstrating yield purity thresholds unachievable on terrestrial soil.
+              </p>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm font-semibold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">insights</span>
+                  +0.79 Momentum
+                </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">forum</span> 31 citations
+                </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Bookmark story">
+<span class="material-symbols-outlined text-title-md">bookmark</span>
+</button>
+<button class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Share intelligence brief">
+<span class="material-symbols-outlined text-title-md">share</span>
+</button>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md font-bold transition-all pl-1" href="#article-full">
+<span>Read Full Story</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Feed Pagination / Load More Bar -->
+<div class="mt-space-xl text-center">
+<button class="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-surface-container-lowest text-primary font-bold text-body-md font-body-md border border-outline-variant/30 warm-shadow hover:bg-surface-container hover:border-outline-variant transition-all">
+<span class="material-symbols-outlined animate-spin text-title-md">sync</span>
+<span>Load 20 More Verified Reports</span>
+</button>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-2">Showing 4 of 124 syndicated stories across verified wires</p>
+</div>
+</section>
+</main>
+<!-- Editorial Desktop Footer -->
+<footer class="mt-space-xl border-t border-outline-variant/30 bg-surface-container-low py-space-lg text-on-surface-variant">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<span class="text-title-md font-title-md font-bold text-on-surface">Media Pulse</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">© 2025 Intelligence Desk Systems. Editorial grade reporting.</span>
+</div>
+<div class="flex items-center gap-6 text-label-md font-label-md">
+<a class="hover:text-primary transition-colors" href="#guidelines">Editorial Guidelines</a>
+<a class="hover:text-primary transition-colors" href="#privacy">Privacy Charter</a>
+<a class="hover:text-primary transition-colors" href="#api">Syndication API</a>
+<a class="hover:text-primary transition-colors" href="#support">Help Desk</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,185 +1,137 @@
 "use client";
 
-import { useState } from "react";
-import { X } from "lucide-react";
-import { Header } from "@/components/Header";
-import { NewsCard } from "@/components/NewsCard";
-import { Sidebar } from "@/components/Sidebar";
-import { CATEGORY_COUNTS, MOCK_NEWS, WEEKLY_ACTIVITY } from "@/data/mock-news";
-import type { CategoryFilter } from "@/types/news";
+import { useEffect, useMemo, useState } from "react";
+import { BarChart3, FileText, Newspaper, Radio } from "lucide-react";
+import { ActivityChart } from "@/components/ActivityChart";
+import { ArticleFeed } from "@/components/ArticleFeed";
+import { LiveCategoryChart } from "@/components/LiveCategoryChart";
+import { DashboardHeader } from "@/components/DashboardHeader";
+import { FilterBar } from "@/components/FilterBar";
+import { InsightsPanel } from "@/components/InsightsPanel";
+import { KpiCard } from "@/components/KpiCard";
+import { NavigationRail } from "@/components/NavigationRail";
+import { DashboardClient } from "@/components/DashboardClient";
+import { supabaseClient } from "@/lib/supabaseClient";
+import { NEWS_CATEGORIES } from "@/types/news";
+import type { CategoryFilter, NewsArticle, PeriodKey } from "@/types/news";
 
-export default function Home() {
+interface SupabaseArticle {
+  id: number | string;
+  title: string | null;
+  source: string | null;
+  published_date?: string | null;
+  category: string | null;
+  created_at?: string | null;
+  summary?: string | null;
+  link: string | null;
+}
+
+interface ArticleStatsRow {
+  category: string | null;
+  source: string | null;
+  published_date: string | null;
+}
+
+interface DashboardStats {
+  total: number;
+  sources: number;
+  categories: number;
+  categoryCounts: Partial<Record<NewsArticle["category"], number>>;
+  activity: { day: string; count: number }[];
+}
+
+function toCategory(value: string | null): NewsArticle["category"] {
+  return NEWS_CATEGORIES.includes(value as NewsArticle["category"]) ? value as NewsArticle["category"] : "Другое";
+}
+
+function mapArticle(item: SupabaseArticle): NewsArticle {
+  return { id: String(item.id), title: item.title?.trim() || "Публикация без заголовка", source: item.source?.trim() || "Неизвестный источник", publishedAt: item.published_date ?? item.created_at ?? null, category: toCategory(item.category), summary: "", url: item.link || "" };
+}
+
+function createDashboardStats(rows: ArticleStatsRow[], total: number): DashboardStats {
+  const categoryCounts: DashboardStats["categoryCounts"] = {};
+  const sources = new Set<string>();
+  const activity = new Map<string, number>();
+  rows.forEach((row) => {
+    if (row.source) sources.add(row.source);
+    const category = toCategory(row.category);
+    categoryCounts[category] = (categoryCounts[category] ?? 0) + 1;
+    const day = new Date(row.published_date ?? "").toLocaleDateString("ru-RU", { weekday: "short" });
+    activity.set(day, (activity.get(day) ?? 0) + 1);
+  });
+  return { total, sources: sources.size, categories: Object.keys(categoryCounts).length, categoryCounts, activity: Array.from(activity, ([day, count]) => ({ day, count })) };
+}
+
+export function LegacyHome() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("Все новости");
-  const [signInNoticeOpen, setSignInNoticeOpen] = useState(false);
+  const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey>("24ч");
+  const [live, setLive] = useState(true);
+  const [news, setNews] = useState<NewsArticle[]>([]);
+  const [stats, setStats] = useState<DashboardStats>({ total: 0, sources: 0, categories: 0, categoryCounts: {}, activity: [] });
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const normalizedQuery = searchQuery.trim().toLocaleLowerCase("ru-RU");
-  const filteredNews = MOCK_NEWS.filter((article) => {
-    const matchesCategory =
-      selectedCategory === "Все новости" || article.category === selectedCategory;
-    const matchesSearch = article.title.toLocaleLowerCase("ru-RU").includes(normalizedQuery);
-    return matchesCategory && matchesSearch;
-  });
+  useEffect(() => {
+    let isMounted = true;
+    async function fetchNews() {
+      if (!supabaseClient) {
+        if (isMounted) { setErrorMessage("Supabase не настроен. Проверьте переменные окружения."); setLoading(false); }
+        return;
+      }
+      try {
+        const [articlesResult, countResult, statsResult] = await Promise.all([
+          supabaseClient.from("articles").select("*").order("published_date", { ascending: false }).limit(10),
+          supabaseClient.from("articles").select("id", { count: "exact", head: true }),
+          supabaseClient.from("articles").select("category, source, published_date"),
+        ]);
+        if (articlesResult.error) throw articlesResult.error;
+        if (countResult.error) throw countResult.error;
+        if (statsResult.error) throw statsResult.error;
+        if (!isMounted) return;
+        setNews(((articlesResult.data as SupabaseArticle[] | null) ?? []).map(mapArticle));
+        setStats(createDashboardStats((statsResult.data as ArticleStatsRow[] | null) ?? [], countResult.count ?? 0));
+      } catch (error) {
+        if (!isMounted) return;
+        setErrorMessage(error instanceof Error ? error.message : "Не удалось загрузить данные из Supabase.");
+      } finally { if (isMounted) setLoading(false); }
+    }
+    void fetchNews();
+    return () => { isMounted = false; };
+  }, []);
+
+  const filteredNews = useMemo(() => {
+    const query = searchQuery.trim().toLocaleLowerCase("ru-RU");
+    return news.filter((article) => {
+      const matchesCategory = selectedCategory === "Все новости" || article.category === selectedCategory;
+      const searchable = `${article.title} ${article.source} ${article.summary}`.toLocaleLowerCase("ru-RU");
+      return matchesCategory && searchable.includes(query);
+    });
+  }, [news, searchQuery, selectedCategory]);
+
+  const resetFilters = () => { setSearchQuery(""); setSelectedCategory("Все новости"); setSelectedPeriod("24ч"); };
+
+  if (loading) return <div className="flex min-h-screen items-center justify-center bg-pulse-canvas font-mono text-xs text-pulse-muted"><span className="mr-2 size-2 animate-pulse rounded-full bg-pulse-primary" />Подключение к Media Pulse...</div>;
 
   return (
-    <div className="min-h-screen bg-[#f4f7f5] text-slate-950">
-      <Header
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onSignIn={() => setSignInNoticeOpen(true)}
-      />
-
-      <div className="mx-auto grid w-full max-w-[1440px] gap-6 px-4 py-6 sm:px-6 md:grid-cols-[232px_minmax(0,1fr)] md:gap-8 md:px-8 md:py-9">
-        <Sidebar
-          selectedCategory={selectedCategory}
-          categoryCounts={CATEGORY_COUNTS}
-          onCategoryChange={setSelectedCategory}
-        />
-
-        <main id="main" className="min-w-0">
-          <section className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
-                Воскресенье, 1 ноября
-              </p>
-              <h1 className="mt-2 font-serif text-[30px] font-semibold leading-tight text-slate-950">
-                Срез повестки
-              </h1>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Новости и темы, за которыми стоит следить сегодня.
-              </p>
-            </div>
-            <div className="inline-flex items-center gap-2 pb-1 text-xs text-slate-500">
-              <span className="size-2 rounded-full bg-emerald-600" aria-hidden="true" />
-              Обновлено 2 минуты назад
-            </div>
-          </section>
-
-          <section aria-label="Сводка" className="mt-7 grid grid-cols-3 border-y border-slate-200 py-4">
-            <div className="pr-3 sm:pr-6">
-              <p className="text-2xl font-semibold tabular-nums text-slate-950">{filteredNews.length}</p>
-              <p className="mt-1 text-xs text-slate-500">новостей в выборке</p>
-            </div>
-            <div className="border-l border-slate-200 px-3 sm:px-6">
-              <p className="text-2xl font-semibold tabular-nums text-slate-950">
-                {new Set(filteredNews.map((article) => article.source)).size}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">источника</p>
-            </div>
-            <div className="border-l border-slate-200 pl-3 sm:pl-6">
-              <p className="text-2xl font-semibold tabular-nums text-slate-950">
-                {new Set(filteredNews.map((article) => article.category)).size}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">темы в ленте</p>
-            </div>
-          </section>
-
-          <section aria-labelledby="activity-heading" className="border-b border-slate-200 py-5">
-            <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h2 id="activity-heading" className="text-sm font-semibold text-slate-900">
-                Публикационная активность
-              </h2>
-              <span className="text-xs text-slate-500">За последние 7 дней</span>
-            </div>
-            <div
-              role="img"
-              aria-label="График публикаций по дням за неделю"
-              className="flex h-24 items-end gap-2 sm:gap-4"
-            >
-              {WEEKLY_ACTIVITY.map(({ day, count }) => (
-                <div key={day} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                  <div className="flex w-full flex-1 items-end">
-                    <div
-                      className="mx-auto w-full max-w-10 rounded-t-sm bg-emerald-700/80 transition-colors hover:bg-emerald-800"
-                      style={{ height: `${(count / 40) * 100}%` }}
-                      title={`${count} публикаций`}
-                    />
-                  </div>
-                  <span className="text-[11px] text-slate-500">{day}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section aria-labelledby="news-heading" className="pt-6">
-            <div className="mb-1 flex flex-wrap items-baseline justify-between gap-3">
-              <h2 id="news-heading" className="text-lg font-semibold text-slate-950">
-                Новостная лента
-              </h2>
-              <p className="text-xs text-slate-500" aria-live="polite">
-                Найдено: {filteredNews.length}
-              </p>
-            </div>
-
-            {filteredNews.length > 0 ? (
-              <div className="grid grid-cols-1">
-                {filteredNews.map((article) => (
-                  <NewsCard key={article.id} article={article} />
-                ))}
-              </div>
-            ) : (
-              <div className="border-y border-slate-200 py-12 text-center">
-                <p className="font-medium text-slate-800">Новости не найдены</p>
-                <p className="mt-1 text-sm text-slate-500">
-                  Измените запрос или выберите другую категорию.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setSelectedCategory("Все новости");
-                  }}
-                  className="mt-4 rounded px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-                >
-                  Сбросить фильтры
-                </button>
-              </div>
-            )}
-          </section>
+    <div className="flex h-screen min-h-[680px] flex-col overflow-hidden bg-pulse-canvas text-pulse-ink">
+      <DashboardHeader searchQuery={searchQuery} onSearchChange={setSearchQuery} selectedPeriod={selectedPeriod} onPeriodChange={setSelectedPeriod} selectedDate="" onDateChange={() => undefined} live={live} onLiveChange={setLive} onExport={() => window.alert(`Подготовка отчёта: ${filteredNews.length} публикаций`)} />
+      <div className="flex min-h-0 flex-1">
+        <NavigationRail activeTab="feed" onTabChange={() => undefined} savedCount={0} onNewMonitor={() => window.alert("Создание пользовательского монитора доступно в следующей версии.")} />
+        <FilterBar articles={news} selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} onReset={resetFilters} />
+        <main id="main" className="min-w-0 flex-1 overflow-y-auto bg-pulse-canvas p-4 sm:p-5 lg:p-6">
+          <div className="mx-auto max-w-[1200px]">
+            {errorMessage && <div role="alert" className="mb-4 rounded border border-rose-200 bg-rose-50 px-3 py-2 font-mono text-[10px] text-rose-800">{errorMessage}</div>}
+            <section className="flex flex-wrap items-end justify-between gap-4"><div><div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-pulse-emerald"><span className="size-1.5 rounded-full bg-pulse-emerald" />Поток реального времени · обновлено только что</div><h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-pulse-ink sm:text-3xl">Интеллектуальная лента</h1><p className="mt-1 text-xs text-pulse-muted">Сводка новостей и сигналов за {selectedPeriod.toLocaleLowerCase()}.</p></div><div className="flex items-center gap-2 rounded border border-pulse-outline bg-white px-2 py-1.5 font-mono text-[10px] text-pulse-muted"><Radio className="size-3.5 text-pulse-emerald" />{live ? "Поток подключён" : "Поток приостановлен"}</div></section>
+            <section aria-label="Ключевые показатели" className="mt-5 flex gap-3 overflow-x-auto pb-1"><KpiCard label="Всего публикаций" value={stats.total.toLocaleString("ru-RU")} delta="—" detail="в Supabase" icon={Newspaper} tone="blue" /><KpiCard label="Активные источники" value={stats.sources.toLocaleString("ru-RU")} delta="—" detail="по базе" icon={Radio} tone="green" /><KpiCard label="Категории" value={stats.categories.toLocaleString("ru-RU")} delta="—" detail="в данных" icon={BarChart3} tone="violet" /><KpiCard label="Индекс тональности" value="—" delta="—" detail="нет в схеме" icon={FileText} tone="green" /></section>
+            <section className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(300px,1fr)]"><ActivityChart values={stats.activity.map((item) => item.count)} labels={stats.activity.map((item) => item.day)} /><LiveCategoryChart counts={stats.categoryCounts} total={stats.total} /></section>
+            <section className="mt-5"><ArticleFeed articles={filteredNews} /></section>
+          </div>
         </main>
+        <InsightsPanel />
       </div>
-
-      {signInNoticeOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 p-4"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSignInNoticeOpen(false);
-          }}
-        >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="sign-in-title"
-            className="w-full max-w-sm rounded-lg border border-slate-200 bg-white p-5 shadow-xl"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 id="sign-in-title" className="font-semibold text-slate-950">
-                  Вход в систему
-                </h2>
-                <p className="mt-2 text-sm leading-5 text-slate-600">
-                  Авторизация появится после подключения Supabase Auth. Сейчас доступен демонстрационный режим.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSignInNoticeOpen(false)}
-                aria-label="Закрыть окно"
-                className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-              >
-                <X aria-hidden="true" className="size-5" />
-              </button>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSignInNoticeOpen(false)}
-              className="mt-5 h-10 w-full rounded-md bg-emerald-800 px-4 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
-            >
-              Понятно
-            </button>
-          </section>
-        </div>
-      )}
     </div>
   );
 }
+
+export default DashboardClient;
